@@ -374,6 +374,16 @@ footer button:hover{color:var(--ink)}
   .js .reveal{opacity:1;transform:none;transition:none}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+.plist{display:flex;flex-direction:column;gap:12px}
+.pitem{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;align-items:start;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.pthumb{aspect-ratio:16/10;border-radius:10px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pthumb img{width:100%;height:100%;object-fit:contain}
+.pitem h3{font-size:17px;letter-spacing:-.015em;line-height:1.35;margin:2px 0 6px}
+.pmeta{font-size:13px;color:var(--muted);margin:0 0 8px}
+.pdesc{font-size:14.5px;line-height:1.6;color:var(--ink-2);margin:0 0 10px}
+.ptags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.plinks{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+@media (max-width:640px){.pitem{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -451,7 +461,7 @@ footer button:hover{color:var(--ink)}
 <section class="sec" id="projects" aria-labelledby="projects-h">
   <div class="wrap">
     <h2 id="projects-h" class="reveal"><span class="en">Projects</span><span class="ko">프로젝트</span></h2>
-    <p class="sec-lede reveal"><span class="en">Filter by research interest, then select a project to see the problem, method, and results.</span><span class="ko">연구 관심 분야로 거른 뒤 프로젝트를 선택하면 문제, 방법, 결과를 볼 수 있습니다.</span></p>
+    <p class="sec-lede reveal"><span class="en">Filter by research interest.</span><span class="ko">연구 관심 분야별로 볼 수 있습니다.</span></p>
     <div class="filters reveal" role="group" aria-label="Filter projects by research interest">
       <button class="filter" type="button" data-f="all" aria-pressed="true"><span class="en">All</span><span class="ko">전체</span></button>
       <button class="filter" type="button" data-f="reasoning" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-reasoning"/></svg><span class="en">Efficient Reasoning</span><span class="ko">효율적 추론</span></button>
@@ -461,38 +471,62 @@ footer button:hover{color:var(--ink)}
     </div>
     <div class="pgroup">
     <p class="group-label"><span class="en">Research</span><span class="ko">연구</span></p>
-    <div class="pgrid">
-      <a class="pcard reveal" href="#projects/spatial-cot" data-tags="reasoning embodied">
-        <h3>Efficient Long Chain-of-Thought Reasoning for 3D Spatial QA via Hidden-State Probing</h3>
-        <div class="tags"><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-reasoning"/></svg><span class="en">Efficient Reasoning</span><span class="ko">효율적 추론</span></span><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-embodied"/></svg><span class="en">Embodied Agents</span><span class="ko">Embodied Agent</span></span></div>
-        <span class="pc-go"><span class="date"><span class="en">Sep 2026 – Present</span><span class="ko">2026.09 – 현재</span></span><span class="en">View project</span><span class="ko">자세히 보기</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-      </a>
-      <a class="pcard reveal" href="#projects/quadrotor" data-tags="embodied reasoning">
-        <h3>Hierarchical Decision-Making and Reinforcement Learning for Quadrotor Navigation</h3>
-        <div class="tags"><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-embodied"/></svg><span class="en">Embodied Agents</span><span class="ko">Embodied Agent</span></span><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-reasoning"/></svg><span class="en">Efficient Reasoning</span><span class="ko">효율적 추론</span></span></div>
-        <span class="pc-go"><span class="date"><span class="en">Oct 2026 – Present</span><span class="ko">2026.10 – 현재</span></span><span class="en">View project</span><span class="ko">자세히 보기</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-      </a>
+    <div class="plist">
+      <article class="pitem reveal" id="p-spatial-cot" data-tags="reasoning embodied">
+        <div class="pthumb"><img src="assets/fig-spatial-pipeline.svg" alt="Study setup for stopping long chain-of-thought in 3D spatial QA" loading="lazy" decoding="async"></div>
+        <div class="pbody">
+          <h3>Efficient Long Chain-of-Thought Reasoning for 3D Spatial QA via Hidden-State Probing</h3>
+          <p class="pmeta"><span class="date"><span class="en">Sep 2026 – Present</span><span class="ko">2026.09 – 현재</span></span></p>
+          <p class="pdesc"><span class="en">When can a reasoning model stop a long chain of thought on 3D spatial questions without losing the answer? Stopping rules and hidden-state probes on Qwen3.5-9B.</span><span class="ko">3D 공간 질문에서 추론 모델이 긴 chain-of-thought를 답을 잃지 않고 언제 멈출 수 있는지, Qwen3.5-9B로 중단 규칙과 hidden-state probe를 비교합니다.</span></p>
+          <div class="ptags"><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-reasoning"/></svg><span class="en">Efficient Reasoning</span><span class="ko">효율적 추론</span></span><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-embodied"/></svg><span class="en">Embodied Agents</span><span class="ko">Embodied Agent</span></span><span class="badge"><span class="en">Ongoing</span><span class="ko">진행 중</span></span></div>
+          
+        </div>
+      </article>
+      <article class="pitem reveal" id="p-quadrotor" data-tags="embodied reasoning">
+        <div class="pthumb"><img src="assets/fig-quadrotor-pipeline.svg" alt="Quadrotor system with a language decision model and a 500 Hz controller" loading="lazy" decoding="async"></div>
+        <div class="pbody">
+          <h3>Hierarchical Decision-Making and Reinforcement Learning for Quadrotor Navigation</h3>
+          <p class="pmeta"><span class="date"><span class="en">Oct 2026 – Present</span><span class="ko">2026.10 – 현재</span></span></p>
+          <p class="pdesc"><span class="en">What does it take for a language model’s correct high-level decision to become a successful flight? A fine-tuned decision model chooses maneuvers for a 500 Hz controller in MuJoCo.</span><span class="ko">언어 모델의 올바른 상위 판단이 성공한 비행으로 이어지려면 무엇이 필요한지 연구합니다. MuJoCo에서 fine-tuning한 판단 모델이 기동을 고르면 500Hz 제어기가 실행합니다.</span></p>
+          <div class="ptags"><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-embodied"/></svg><span class="en">Embodied Agents</span><span class="ko">Embodied Agent</span></span><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-reasoning"/></svg><span class="en">Efficient Reasoning</span><span class="ko">효율적 추론</span></span><span class="badge"><span class="en">Ongoing</span><span class="ko">진행 중</span></span></div>
+          
+        </div>
+      </article>
     </div>
     </div>
     <div class="pgroup">
     <p class="group-label"><span class="en">Earlier projects</span><span class="ko">이전 프로젝트</span></p>
-    <div class="pgrid three">
-      <a class="pcard reveal" href="#projects/data-selection" data-tags="data">
-        <h3>Recipe-Adaptive Data Selection for Efficient LLM Fine-Tuning</h3>
-        <div class="tags"><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-data"/></svg><span class="en">Data-Efficient Learning</span><span class="ko">데이터 효율적 학습</span></span></div>
-        <span class="pc-go"><span class="date"><span class="en">Jul – Nov 2026</span><span class="ko">2026.07 – 2026.11</span></span><span class="en">View project</span><span class="ko">자세히 보기</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-      </a>
-      <a class="pcard reveal" href="#projects/klook" data-tags="nlp">
-        <h3>Enhancing Multilingual Localization Quality via Metric-Driven Prompt Refinement</h3>
-        <p class="pc-note"><span class="en">In Collaboration with Klook</span><span class="ko">Klook 산학협력</span></p>
-        <div class="tags"><span class="tagbox nlp"><svg class="ic" aria-hidden="true"><use href="#ic-nlp"/></svg><span class="en">Applied NLP</span><span class="ko">응용 NLP</span></span></div>
-        <span class="pc-go"><span class="date"><span class="en">Sep – Nov 2025</span><span class="ko">2025.09 – 2025.11</span></span><span class="en">View project</span><span class="ko">자세히 보기</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-      </a>
-      <a class="pcard reveal" href="#projects/vsr" data-tags="nlp">
-        <h3>Visual Speech Recognition with T5-Based Neural Post-Editing for Robust Text Recovery</h3>
-        <div class="tags"><span class="tagbox nlp"><svg class="ic" aria-hidden="true"><use href="#ic-nlp"/></svg><span class="en">Applied NLP</span><span class="ko">응용 NLP</span></span></div>
-        <span class="pc-go"><span class="date"><span class="en">Jun – Sep 2025</span><span class="ko">2025.06 – 2025.09</span></span><span class="en">View project</span><span class="ko">자세히 보기</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-      </a>
+    <div class="plist">
+      <article class="pitem reveal" id="p-data-selection" data-tags="data">
+        <div class="pthumb"><img src="assets/data-selection-pipeline.png" alt="Pipeline: one calibration, label-free grouping, per-group noise scale, allocation" loading="lazy" decoding="async"></div>
+        <div class="pbody">
+          <h3>Recipe-Adaptive Data Selection for Efficient LLM Fine-Tuning</h3>
+          <p class="pmeta"><span class="date"><span class="en">Jul – Nov 2026</span><span class="ko">2026.07 – 2026.11</span></span> · <span class="en">Seungho Lee, Suchan Yang</span><span class="ko">Seungho Lee, Suchan Yang</span></p>
+          <p class="pdesc"><span class="en">Calibrates once and selects fine-tuning data per group from gradient noise, without domain labels: 53% less end-to-end GPU energy than InstructDiff at equal or better accuracy.</span><span class="ko">보정을 한 번만 하고 그룹별 gradient noise로 fine-tuning 데이터를 고르며, 도메인 라벨이 필요 없습니다. InstructDiff보다 전 과정 GPU 에너지를 53% 줄이면서 같거나 더 높은 성능을 냈습니다.</span></p>
+          <div class="ptags"><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-data"/></svg><span class="en">Data-Efficient Learning</span><span class="ko">데이터 효율적 학습</span></span></div>
+          <p class="plinks"><a class="btn" href="https://github.com/hufs24lsh/ShallowFrontier" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span class="en">Code</span><span class="ko">코드</span></a><a class="btn" href="assets/ShallowFrontier_poster.pdf" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg><span class="en">Poster</span><span class="ko">포스터</span></a></p>
+        </div>
+      </article>
+      <article class="pitem reveal" id="p-klook" data-tags="nlp">
+        <div class="pthumb"><img src="assets/fig-klook-pipeline.svg" alt="From one shared prompt to error-aware prompts for each language" loading="lazy" decoding="async"></div>
+        <div class="pbody">
+          <h3>Enhancing Multilingual Localization Quality via Metric-Driven Prompt Refinement</h3>
+          <p class="pmeta"><span class="date"><span class="en">Sep – Nov 2025</span><span class="ko">2025.09 – 2025.11</span></span> · <span class="en">In collaboration with Klook</span><span class="ko">Klook 산학협력</span></p>
+          <p class="pdesc"><span class="en">Error-aware prompts for each language raised translation quality (BLEURT) from 0.687 to 0.813 and were adopted in Klook’s production pipeline.</span><span class="ko">언어별 오류를 반영한 프롬프트로 번역 품질(BLEURT)을 0.687에서 0.813으로 높였고, Klook의 실제 번역 파이프라인에 적용되었습니다.</span></p>
+          <div class="ptags"><span class="tagbox nlp"><svg class="ic" aria-hidden="true"><use href="#ic-nlp"/></svg><span class="en">Applied NLP</span><span class="ko">응용 NLP</span></span></div>
+          
+        </div>
+      </article>
+      <article class="pitem reveal" id="p-vsr" data-tags="nlp">
+        <div class="pthumb"><img src="assets/vsr-flowchart.png" alt="Lip-reading model followed by a T5 sentence correction module" loading="lazy" decoding="async"></div>
+        <div class="pbody">
+          <h3>Visual Speech Recognition with T5-Based Neural Post-Editing for Robust Text Recovery</h3>
+          <p class="pmeta"><span class="date"><span class="en">Jun – Sep 2025</span><span class="ko">2025.06 – 2025.09</span></span> · <span class="en">Team rAIse (5 members)</span><span class="ko">rAIse 팀 (5인)</span></p>
+          <p class="pdesc"><span class="en">A T5 post-editor rewrites whole sentences from lip-reading output, lowering the character error rate from 19.42% to 16.96%.</span><span class="ko">립리딩 출력 문장 전체를 다시 쓰는 T5 후처리 모델로 문자 오류율을 19.42%에서 16.96%로 낮췄습니다.</span></p>
+          <div class="ptags"><span class="tagbox nlp"><svg class="ic" aria-hidden="true"><use href="#ic-nlp"/></svg><span class="en">Applied NLP</span><span class="ko">응용 NLP</span></span></div>
+          <p class="plinks"><a class="btn" href="assets/VSR_poster.pdf" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg><span class="en">Poster</span><span class="ko">포스터</span></a></p>
+        </div>
+      </article>
     </div>
     </div>
   </div>
@@ -601,234 +635,6 @@ footer button:hover{color:var(--ink)}
 </section>
 </div><!-- /home -->
 
-<!-- ============ PROJECT PAGES (one shown at a time via #projects/<id>) ============ -->
-<div id="detail" hidden>
-  <div class="wrap">
-    <a class="back" href="#projects"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span class="en">All projects</span><span class="ko">전체 프로젝트</span></a>
-
-    <!-- 1. Recipe-adaptive data selection -->
-    <article class="project" id="data-selection" data-title="Recipe-Adaptive Data Selection for Efficient LLM Fine-Tuning" hidden>
-      <header class="p-head">
-        <div class="p-meta"><span class="date"><span class="en">Jul – Nov 2026</span><span class="ko">2026.07 – 2026.11</span></span><a class="tagbox" href="#tag/data"><svg class="ic" aria-hidden="true"><use href="#ic-data"/></svg><span class="en">Data-Efficient Learning</span><span class="ko">데이터 효율적 학습</span></a></div>
-        <h2 class="p-title" tabindex="-1">Recipe-Adaptive Data Selection for Efficient LLM Fine-Tuning</h2>
-        <p class="p-sub">Energy-Efficient LLM Data Selection via Asymmetric Prefix Extrapolation</p>
-        <p class="p-authors"><b>Seungho Lee</b>, Suchan Yang</p>
-        <p class="p-links"><a class="btn" href="https://github.com/hufs24lsh/ShallowFrontier" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span class="en">Code</span><span class="ko">코드</span></a><a class="btn" href="assets/ShallowFrontier_poster.pdf" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg><span class="en">Poster</span><span class="ko">포스터</span></a></p>
-        <p class="rq"><small><span class="en">Research question</span><span class="ko">연구 질문</span></small><span class="en">Under a given fine-tuning recipe, which training data does a model need, and how much of it?</span><span class="ko">주어진 fine-tuning 설정에서 모델에게 어떤 학습 데이터가, 얼마나 필요한가?</span></p>
-        <p class="p-pitch"><span class="en">Data selection is meant to save compute, yet its own cost is rarely counted: strong baselines such as InstructDiff (ACL 2026) repeat calibrate → select → train three times and keep the best round, and they rank the whole pool in one list, which is hard to apply as-is when several domains are mixed. This project instead calibrates once, groups the pool from the prompts alone, reads each group’s learning phase from its gradient noise, and selects differently in each phase, with no domain labels, reference answers or data-fitted constants. Every method is compared by accuracy and by end-to-end GPU energy, selection included.</span><span class="ko">데이터 선택은 계산을 아끼기 위한 것이지만, 정작 선택에 드는 비용은 잘 세지 않습니다. InstructDiff(ACL 2026) 같은 강력한 기준선은 ‘보정 → 선택 → 학습’을 세 번 반복한 뒤 가장 좋은 회차를 고르고, 전체 데이터를 한 줄로 세워 뽑기 때문에 여러 도메인이 섞인 상황에서는 그대로 적용하기 어렵습니다. 이 연구는 보정을 한 번만 하고, 프롬프트만으로 데이터를 묶은 뒤 묶음마다 gradient noise로 학습 국면을 읽어 국면에 따라 다르게 선택합니다. 도메인 라벨, 정답, 데이터에 맞춘 상수는 쓰지 않습니다. 모든 방법은 정확도와 함께, 선택 과정까지 포함한 전 과정 GPU 에너지로 비교합니다.</span></p>
-      </header>
-      <section class="p-sec">
-        <h3 class="p-h"><span class="hn">01</span><span class="en">Approach</span><span class="ko">접근</span></h3>
-        <figure class="fig reveal"><a class="fig-frame wide" href="assets/data-selection-pipeline.png" target="_blank" rel="noopener"><img src="assets/data-selection-pipeline.png" alt="Pipeline: warm-up calibration, label-free grouping, per-group noise scale, allocate and route" width="3200" height="613" loading="lazy" decoding="async"></a><figcaption><span class="en"><b>Figure.</b> Pipeline: (1) one warm-up calibration, (2) label-free grouping of prompts, (3) per-group gradient noise scale, (4) shares ∝ <i>n/B</i> with phase-dependent routing, then full fine-tuning.</span><span class="ko"><b>그림.</b> 파이프라인: (1) 한 번의 워밍업 보정, (2) 프롬프트 기반 라벨 없는 묶기, (3) 묶음별 gradient noise scale, (4) <i>n/B</i> 비례 배분과 국면별 경로 선택, 이후 full fine-tuning.</span></figcaption></figure>
-        <p class="pipe-note"><span class="en"><b>Why two routes?</b> <i>B/b</i> is the noise-to-signal ratio inside one batch. Above 1, which rows enter a batch decides what it teaches, so contrastive selection helps; below 1, the group’s shared direction carries most of each step. On the same Qwen math data, changing only the training recipe moves <i>B/b</i> from 0.27 to 1.49 and flips which rule wins (+2.22 vs. −1.84 points, seed 42).</span><span class="ko"><b>왜 두 경로인가?</b> <i>B/b</i>는 한 batch 안의 잡음 대 신호 비입니다. 1보다 크면 어떤 데이터가 batch에 들어가느냐가 배우는 내용을 정하므로 대조 기반 선택이 유리하고, 1보다 작으면 묶음의 공통 방향이 학습을 이끕니다. 같은 Qwen 수학 데이터에서 학습 설정만 바꿔도 <i>B/b</i>가 0.27에서 1.49로 바뀌고 이기는 규칙이 뒤집힙니다(+2.22점 vs −1.84점, seed 42).</span></p>
-      </section>
-      <section class="p-sec">
-        <h3 class="p-h"><span class="hn">02</span><span class="en">Results</span><span class="ko">결과</span></h3>
-        <p class="p-lead"><span class="en">Four testbeds, Qwen2.5-7B and Llama-3-8B on math, medical and mixed math + medical pools, each fine-tuned on a selected 10%. Scores come from five math benchmarks (mean@16) and three medical benchmarks (multiple-choice scoring); energy is the GPU energy of selection plus final fine-tuning, measured with NVML.</span><span class="ko">네 가지 실험 설정(Qwen2.5-7B, Llama-3-8B × 수학·의학·수학+의학 혼합)에서 각 데이터의 10%를 골라 full fine-tuning했습니다. 성능은 수학 벤치마크 5개(mean@16)와 의학 벤치마크 3개(객관식 채점)로, 에너지는 선택과 최종 학습의 GPU 에너지를 NVML로 측정했습니다.</span></p>
-        <ul class="kpis">
-          <li class="kpi"><div class="v">−53%</div><div class="k"><span class="en">end-to-end energy vs. InstructDiff (0.55 vs. 1.17 kWh), matching or beating its best round</span><span class="ko">InstructDiff 대비 전 과정 에너지 (0.55 vs 1.17 kWh), 최고 회차와 같거나 높은 성능</span></div></li>
-          <li class="kpi"><div class="v">−61%</div><div class="k"><span class="en">vs. full-data training (0.55 vs. 1.42 kWh), matching it on single-domain pools (within 0.3 points) and beating it on mixed pools</span><span class="ko">전체 데이터 학습 대비 (0.55 vs 1.42 kWh), 단일 도메인에서는 대등(0.3점 이내), 혼합 데이터에서는 더 높은 성능</span></div></li>
-        </ul>
-        <figure class="fig reveal"><a class="fig-frame wide" href="assets/data-selection-energy.png" target="_blank" rel="noopener"><img src="assets/data-selection-energy.png" alt="Score against end-to-end GPU energy on four testbeds" width="2533" height="663" loading="lazy" decoding="async"></a><figcaption><span class="en"><b>Figure.</b> Score vs. end-to-end GPU energy on four testbeds (seed 42). Our method (★) is as accurate as InstructDiff’s best round or better on every testbed, at a fraction of the energy. InstructDiff’s best round is only known after all three rounds, so its real cost is that of all three. Three-seed means (seeds 42–44) agree within seed noise.</span><span class="ko"><b>그림.</b> 네 가지 실험 설정에서의 성능 vs 전 과정 GPU 에너지 (seed 42). 제안 방법(★)은 모든 실험 설정에서 InstructDiff의 최고 회차와 같거나 더 높은 성능을 훨씬 적은 에너지로 냅니다. InstructDiff의 최고 회차는 세 회차를 모두 돌린 뒤에야 알 수 있으므로 실제 비용은 세 회차 전체입니다. 3개 seed 평균(42–44)도 seed 잡음 범위 안에서 같은 결과를 보입니다.</span></figcaption></figure>
-        <p class="p-lead"><span class="en">What I took from it: an efficiency claim is only as strong as its accounting, so every number here counts the energy of selection itself.</span><span class="ko">배운 점: 효율성 주장은 비용을 얼마나 정직하게 세느냐만큼만 믿을 수 있습니다. 그래서 모든 수치에 선택 과정 자체의 에너지를 포함했습니다.</span></p>
-      </section>
-      </article>
-
-    <!-- 2. Efficient long CoT for 3D spatial QA -->
-    <article class="project" id="spatial-cot" data-title="Efficient Long Chain-of-Thought Reasoning for 3D Spatial QA via Hidden-State Probing" hidden>
-      <header class="p-head">
-        <div class="p-meta"><span class="date"><span class="en">Sep 2026 – Present</span><span class="ko">2026.09 – 현재</span></span><a class="tagbox" href="#tag/reasoning"><svg class="ic" aria-hidden="true"><use href="#ic-reasoning"/></svg><span class="en">Efficient Reasoning</span><span class="ko">효율적 추론</span></a><a class="tagbox" href="#tag/embodied"><svg class="ic" aria-hidden="true"><use href="#ic-embodied"/></svg><span class="en">Embodied Agents</span><span class="ko">Embodied Agent</span></a><span class="badge"><span class="en">Ongoing</span><span class="ko">진행 중</span></span></div>
-        <h2 class="p-title" tabindex="-1">Efficient Long Chain-of-Thought Reasoning for 3D Spatial QA via Hidden-State Probing</h2>
-        <p class="p-sub">When to stop long CoT in 3D spatial question answering · Qwen3.5-9B on SCoT (Li et al., ICLR 2026)</p>
-        <p class="rq"><small><span class="en">Research question</span><span class="ko">연구 질문</span></small><span class="en">Can a frozen model’s long 3D reasoning stop early without losing the answer, and can hidden states tell us when?</span><span class="ko">고정된(frozen) 모델의 긴 3D 추론을 답을 잃지 않고 일찍 멈출 수 있을까? 그리고 hidden state가 그 시점을 알려줄 수 있을까?</span></p>
-        <p class="p-pitch"><span class="en">Long chain-of-thought lifts accuracy on 3D spatial questions, but the model often keeps reasoning after its answer has formed. This project builds a controlled testbed on a frozen model to ask when the decision forms during reasoning, which stopping rule saves the most tokens without losing the answer, and whether hidden states can tell when to stop. Perception is left to other modules; the focus is the spatial reasoning that follows.</span><span class="ko">긴 chain-of-thought는 3D 공간 문제의 정확도를 높이지만, 모델은 답이 정해진 뒤에도 reasoning을 이어가곤 합니다. 이 연구는 고정된 모델 위에 통제된 실험 환경을 만들어, reasoning 중 판단이 언제 형성되는지, 어떤 중단 규칙이 답을 잃지 않고 토큰을 가장 많이 아끼는지, hidden state가 멈출 시점을 알려줄 수 있는지를 묻습니다. 인식은 다른 모듈의 몫으로 두고, 그 뒤의 공간 추론에 집중합니다.</span></p>
-      </header>
-      <section class="p-sec">
-        <h3 class="p-h"><span class="hn">01</span><span class="en">Approach</span><span class="ko">접근</span></h3>
-        <figure class="fig reveal"><a class="fig-frame wide" href="assets/fig-spatial-pipeline.svg" target="_blank" rel="noopener"><img src="assets/fig-spatial-pipeline.svg" alt="Expected pipeline: 3D scene input, frozen reasoner, checkpoints every 256 tokens, stopping rules, fair evaluation" width="2000" height="440" loading="lazy" decoding="async"></a><figcaption><span class="en"><b>Figure.</b> Overview. A frozen Qwen3.5-9B reasons over a 3D scene; every 256 tokens, an answer is forced and hidden states are recorded, and a stopping rule decides whether to keep reasoning. The dashed box is the entity-level probe planned next.</span><span class="ko"><b>그림.</b> 전체 구성. 고정된 Qwen3.5-9B가 3D 장면을 놓고 추론하는 동안 256토큰마다 답을 강제로 뽑고 hidden state를 기록하며, 중단 규칙이 추론을 계속할지 정합니다. 점선 상자는 다음 단계로 계획한 대상 수준 probe입니다.</span></figcaption></figure>
-        <details class="setup"><summary><span class="en">Setup details</span><span class="ko">실험 설정 자세히</span></summary>
-        <div class="dt-wrap">
-          <table class="dt en">
-            <thead><tr><th scope="col">SCoT task</th><th scope="col" class="n">Questions</th><th scope="col">Answer</th><th scope="col">Grading</th></tr></thead>
-            <tbody>
-              <tr><td>Relationship analysis</td><td class="n">100</td><td>Distance and direction</td><td>Distance within 0.2 m</td></tr>
-              <tr><td>Implicit detection</td><td class="n">100</td><td>Object ID</td><td>Acc@0.25, Acc@0.50</td></tr>
-              <tr><td>Situated planning</td><td class="n">50</td><td>Free-text plan</td><td>ROUGE-L, METEOR, AI scores</td></tr>
-              <tr><td>Un-situated planning</td><td class="n">50</td><td>Free-text plan</td><td>ROUGE-L, METEOR, AI scores</td></tr>
-            </tbody>
-          </table>
-          <table class="dt ko">
-            <thead><tr><th scope="col">SCoT 과제</th><th scope="col" class="n">문제 수</th><th scope="col">답</th><th scope="col">채점</th></tr></thead>
-            <tbody>
-              <tr><td>Relationship analysis</td><td class="n">100</td><td>거리와 방향</td><td>거리 오차 0.2 m 이내</td></tr>
-              <tr><td>Implicit detection</td><td class="n">100</td><td>물체 번호</td><td>Acc@0.25, Acc@0.50</td></tr>
-              <tr><td>Situated planning</td><td class="n">50</td><td>서술형 계획</td><td>ROUGE-L, METEOR, AI 점수</td></tr>
-              <tr><td>Un-situated planning</td><td class="n">50</td><td>서술형 계획</td><td>ROUGE-L, METEOR, AI 점수</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p><span class="en"><b>Fair by design.</b> The SCoT validation split is halved by scene and only the tuning half is used, with the final half held out. Five scene folds keep training rooms out of testing, confidence intervals are paired, the cost of forced answers is counted, and the main pass criteria were written before seeing results.</span><span class="ko"><b>공정성을 위한 설계.</b> SCoT validation을 장면 단위로 반으로 나눠 tuning 절반만 쓰고, final 절반은 최종 시험까지 남겨 둡니다. 다섯 개 scene fold로 학습에 쓴 방은 시험에 나오지 않게 했고, paired confidence interval을 쓰며, 강제 답변 비용까지 셈하고, 주요 통과 기준은 결과를 보기 전에 정했습니다.</span></p>
-        </details>
-      </section>
-      <section class="p-sec">
-        <h3 class="p-h"><span class="hn">02</span><span class="en">Early findings</span><span class="ko">지금까지의 결과</span></h3>
-        <p class="p-lead"><span class="en">Preliminary results on the tuning split with one seed, to be confirmed on the held-out final split.</span><span class="ko">tuning split·seed 1개의 예비 결과이며, held-out final split에서 확인할 예정입니다.</span></p>
-        <figure class="fig reveal"><a class="fig-frame wide" href="assets/spatial-stopping-rules.png" target="_blank" rel="noopener"><img src="assets/spatial-stopping-rules.png" alt="Stopping rules: accuracy against token savings on Relationship and Implicit" width="2400" height="960" loading="lazy" decoding="async"></a><figcaption><span class="en"><b>Figure.</b> Accuracy against token savings for each stopping rule, with the cost of forced answers counted. Thresholds were chosen by inner cross-validation on training questions; these tuning-split results will be confirmed on the final split.</span><span class="ko"><b>그림.</b> 중단 규칙별 정확도와 토큰 절감 (강제 답변 비용 포함). 임계값은 학습 질문 안의 교차검증으로 정했고, tuning split 결과이므로 final split에서 다시 확인할 예정입니다.</span></figcaption></figure>
-        <figure class="fig reveal"><a class="fig-frame table" href="assets/spatial-baselines.png" target="_blank" rel="noopener"><img src="assets/spatial-baselines.png" alt="Baseline results within each task: Direct, No-thinking, Thinking" width="2400" height="1047" loading="lazy" decoding="async"></a><figcaption><span class="en"><b>Table.</b> Baseline results within each task (tuning split, one seed).</span><span class="ko"><b>표.</b> 과제별 기준 결과 (tuning split, seed 1개).</span></figcaption></figure>
-        <div class="figs">
-        <figure class="viz reveal">
-          <p class="viz-title"><span class="en">Forced-answer accuracy along the trace</span><span class="ko">trace 위치별 강제 답변 정확도</span></p>
-          <p class="viz-sub"><span class="en">Thinking condition · tuning split, 1 seed</span><span class="ko">Thinking 조건 · tuning split, seed 1개</span></p>
-          <div class="legend">
-            <span><i class="sw ln2" style="background:var(--s1)"></i><span class="en">Relationship (distance)</span><span class="ko">Relationship (거리)</span></span>
-            <span><i class="sw ln2" style="background:var(--s2)"></i>Implicit</span>
-          </div>
-          <div class="chart" id="qa-chart"></div>
-          <details class="tbl"><summary><span class="en">Show data table</span><span class="ko">데이터 표 보기</span></summary><div class="tbl-wrap"><table id="qa-table"></table></div></details>
-          <p class="viz-sub" style="margin:16px 0 8px"><span class="en">Runs longer than 6,144 tokens: share that end right</span><span class="ko">6,144토큰을 넘긴 실행 중 정답 비율</span></p>
-          <div class="pair" style="margin:0">
-            <div class="mini hl"><div class="v">91%</div><div class="k">Relationship (52/57)</div></div>
-            <div class="op" aria-hidden="true">vs</div>
-            <div class="mini"><div class="v">14%</div><div class="k"><span class="en">Implicit (7/49); 82% of its tokens go to wrong answers</span><span class="ko">Implicit (7/49), 토큰의 82%가 오답에 쓰임</span></div></div>
-          </div>
-        </figure>
-        </div>
-      </section>
-      <section class="p-sec">
-        <h3 class="p-h"><span class="hn">03</span><span class="en">From findings to next steps</span><span class="ko">결과에서 다음 단계로</span></h3>
-        <div class="np-list">
-          <div class="np"><div class="np-seen"><span class="lab"><span class="en">Observed so far</span><span class="ko">지금까지 관찰</span></span><span class="en">The answer forms early: on distance questions the correct value first appears at 35% of the trace (median), and 63% of the text follows it (mean).</span><span class="ko">답은 일찍 형성됩니다. 거리 문제에서 정답은 trace의 35% 지점(중앙값)에서 처음 나오고, 글의 63%(평균)가 그 뒤에 이어집니다.</span></div><span class="np-arrow" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><div class="np-next"><span class="lab"><span class="en">Next</span><span class="ko">다음 단계</span></span><span class="en">Scale up with repeated seeds and about 300–400 tuning and final questions per task, and confirm the stopping rules on the held-out final split.</span><span class="ko">seed를 반복하고 과제당 tuning·final 문제를 약 300–400개로 늘려, held-out final split에서 중단 규칙을 확인합니다.</span></div></div>
-          <div class="np"><div class="np-seen"><span class="lab"><span class="en">Observed so far</span><span class="ko">지금까지 관찰</span></span><span class="en">Simple answer stability keeps 90% accuracy with 47% fewer tokens, while a last-token hidden-state probe only matches a tokens-only baseline (AUROC 0.75 vs. 0.75).</span><span class="ko">단순한 answer stability가 정확도 90%를 지키며 토큰을 47% 줄인 반면, 마지막 토큰 hidden-state probe는 토큰 수만 쓴 기준선과 같았습니다(AUROC 0.75 vs 0.75).</span></div><span class="np-arrow" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><div class="np-next"><span class="lab"><span class="en">Next</span><span class="ko">다음 단계</span></span><span class="en">Build a probe that reads which entity the model currently believes in, from the relation between hidden states and object tokens.</span><span class="ko">hidden state와 물체 토큰 사이의 관계로 모델이 지금 믿는 대상을 읽는 probe를 만듭니다.</span></div></div>
-          <div class="np"><div class="np-seen"><span class="lab"><span class="en">Observed so far</span><span class="ko">지금까지 관찰</span></span><span class="en">Evaluation choices change conclusions: a 6,144-token cutoff turns 88% into 36%, fixing the answer parser moves 77% to 88%, and adding an answer cue changes 14 of 40 AI-judge labels.</span><span class="ko">평가 설정이 결론을 바꿉니다. 6,144토큰 상한은 88%를 36%로 만들고, 답 파싱 규칙 수정은 77%를 88%로 바꾸며, 답 앞 문구 하나가 AI 채점 판정 40개 중 14개를 바꿉니다.</span></div><span class="np-arrow" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><div class="np-next"><span class="lab"><span class="en">Next</span><span class="ko">다음 단계</span></span><span class="en">Evaluate free-text answers with human samples, several judges, and a stability measure, with pass criteria fixed before results.</span><span class="ko">서술형 답은 사람 표본, 여러 채점자, 안정성 지표로 평가하고, 통과 기준은 결과를 보기 전에 정합니다.</span></div></div>
-          <div class="np"><div class="np-seen"><span class="lab"><span class="en">Observed so far</span><span class="ko">지금까지 관찰</span></span><span class="en">Many errors are grounding errors: in 43 of 60 answerable Implicit errors, the correct object ID already appeared in the reasoning.</span><span class="ko">오답의 상당수는 grounding 오류입니다. 맞힐 수 있었던 Implicit 오답 60개 중 43개는 정답 물체 번호가 이미 reasoning에 있었습니다.</span></div><span class="np-arrow" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><div class="np-next"><span class="lab"><span class="en">Next</span><span class="ko">다음 단계</span></span><span class="en">Re-link descriptions to object IDs through coordinates, a step toward grounded reasoning for embodied agents.</span><span class="ko">좌표를 통해 묘사를 물체 번호에 다시 연결해, embodied agent를 위한 grounded reasoning으로 나아갑니다.</span></div></div>
-        </div>
-        <p class="note"><span class="en">Environment: RTX 4090 · Transformers 5.10.2 · AI grading with Gemma 3 27B (4-bit).</span><span class="ko">환경: RTX 4090 · Transformers 5.10.2 · AI 채점 Gemma 3 27B (4-bit).</span></p>
-      </section>
-    </article>
-
-    <!-- 3. Quadrotor -->
-    <article class="project" id="quadrotor" data-title="Hierarchical Decision-Making and Reinforcement Learning for Quadrotor Navigation" hidden>
-      <header class="p-head">
-        <div class="p-meta"><span class="date"><span class="en">Oct 2026 – Present</span><span class="ko">2026.10 – 현재</span></span><a class="tagbox" href="#tag/embodied"><svg class="ic" aria-hidden="true"><use href="#ic-embodied"/></svg><span class="en">Embodied Agents</span><span class="ko">Embodied Agent</span></a><a class="tagbox" href="#tag/reasoning"><svg class="ic" aria-hidden="true"><use href="#ic-reasoning"/></svg><span class="en">Efficient Reasoning</span><span class="ko">효율적 추론</span></a><span class="badge"><span class="en">Ongoing</span><span class="ko">진행 중</span></span></div>
-        <h2 class="p-title" tabindex="-1">Hierarchical Decision-Making and Reinforcement Learning for Quadrotor Navigation</h2>
-        <p class="p-sub"><span class="en">MuJoCo · built on the open-source jev-drone stack</span><span class="ko">MuJoCo · 오픈소스 jev-drone 스택 기반</span></p>
-        <p class="rq"><small><span class="en">Research question</span><span class="ko">연구 질문</span></small><span class="en">What does it take for a language model’s correct high-level decision to become a successful action?</span><span class="ko">언어 모델의 올바른 상위 판단이 성공한 행동이 되려면 무엇이 필요할까?</span></p>
-        <p class="p-pitch"><span class="en">A hierarchical controller for a MuJoCo quadrotor: a compact language-model decision module reads a structured scene summary and natural-language option rubrics and chooses one of six maneuvers, while a fast low-level controller executes it. The project replaces a proprietary judgment API with an open model that runs on a laptop, trains it, and studies why correct decisions do not always become completed flights.</span><span class="ko">MuJoCo 쿼드로터의 계층형 제어 구조입니다. 작은 언어 모델 기반 판단 모듈이 구조화된 장면 요약과 자연어 선택지 기준(rubric)을 읽고 기동 6개 중 하나를 고르면, 빠른 하위 제어기가 이를 실행합니다. 유료 판단 API를 노트북에서 돌아가는 오픈 모델로 바꾸고 학습시키며, 올바른 판단이 왜 늘 완주로 이어지지 않는지 연구합니다.</span></p>
-      </header>
-      <section class="p-sec">
-        <h3 class="p-h"><span class="hn">01</span><span class="en">Approach</span><span class="ko">접근</span></h3>
-        <figure class="fig reveal"><a class="fig-frame wide" href="assets/fig-quadrotor-pipeline.svg" target="_blank" rel="noopener"><img src="assets/fig-quadrotor-pipeline.svg" alt="Expected pipeline: hierarchical control loop and training with a rule teacher, with soft labels and RL as next steps" width="2000" height="690" loading="lazy" decoding="async"></a><figcaption><span class="en"><b>Figure.</b> Overview. Top: the control loop. Laya reads a structured scene summary and option rubrics and picks one of six maneuvers about 2.5 times a second; a safety reflex vetoes infeasible choices, and a 500 Hz controller executes the rest. Bottom: training from a rule teacher; dashed boxes are the next steps.</span><span class="ko"><b>그림.</b> 전체 구성. 위: 제어 루프. Laya가 구조화된 장면 요약과 선택지 기준(rubric)을 읽고 초당 약 2.5번 6개 기동 중 하나를 고르면, 안전 reflex가 실행 불가능한 판단을 거르고 500 Hz 제어기가 기동을 실행합니다. 아래: rule teacher로부터 배우는 학습 과정이며, 점선 상자는 다음 단계입니다.</span></figcaption></figure>
-      </section>
-      <section class="p-sec">
-        <h3 class="p-h"><span class="hn">02</span><span class="en">Early findings</span><span class="ko">지금까지의 결과</span></h3>
-        <p class="p-lead"><span class="en">One map with 10–20 flights per condition; early results that shape the next steps.</span><span class="ko">맵 1개, 조건당 10–20회 비행의 초기 결과로, 다음 단계를 정하는 근거입니다.</span></p>
-        <div class="figs">
-        <figure class="viz reveal">
-          <p class="viz-title"><span class="en">Correct decisions are not completed flights</span><span class="ko">올바른 판단 ≠ 완주한 비행</span></p>
-          <p class="viz-sub"><span class="en">One map · 10–20 flights per condition</span><span class="ko">맵 1개 · 조건당 10–20회 비행</span></p>
-          <div class="pair">
-            <div class="mini hl"><div class="v">98%</div><div class="k"><span class="en">correct maneuver decisions (589/600)</span><span class="ko">올바른 기동 판단 (589/600)</span></div></div>
-            <div class="op" aria-hidden="true">≠</div>
-            <div class="mini"><div class="v">35%</div><div class="k"><span class="en">flights completed (7/20)</span><span class="ko">완주한 비행 (7/20)</span></div></div>
-          </div>
-          <p class="viz-sub" style="margin:0 0 4px"><span class="en">Flight completion by condition</span><span class="ko">조건별 비행 완주율</span></p>
-          <div class="chart" id="fly-chart"></div>
-          <details class="tbl"><summary><span class="en">Show data table</span><span class="ko">데이터 표 보기</span></summary><div class="tbl-wrap"><table id="fly-table"></table></div></details>
-        </figure>
-        </div>
-      </section>
-      <section class="p-sec">
-        <h3 class="p-h"><span class="hn">03</span><span class="en">From findings to next steps</span><span class="ko">결과에서 다음 단계로</span></h3>
-        <div class="np-list">
-          <div class="np"><div class="np-seen"><span class="lab"><span class="en">Observed so far</span><span class="ko">지금까지 관찰</span></span><span class="en">Fine-tuning made decisions accurate and well calibrated (17% → 98%, ECE 0.27 → 0.007) at 0.34 s each, yet only 7 of 20 flights finished, on par with the rule teacher in the same pipeline.</span><span class="ko">fine-tuning으로 판단은 정확하고 잘 보정되었지만(17% → 98%, ECE 0.27 → 0.007, 판단당 0.34초), 완주는 20번 중 7번으로 같은 경로의 rule teacher와 비슷했습니다.</span></div><span class="np-arrow" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><div class="np-next"><span class="lab"><span class="en">Next</span><span class="ko">다음 단계</span></span><span class="en">Find what turns correct decisions into completed flights, starting from how decisions are requested and used.</span><span class="ko">올바른 판단을 완주로 바꾸는 요인을, 판단을 요청하고 쓰는 방식부터 찾습니다.</span></div></div>
-          <div class="np"><div class="np-seen"><span class="lab"><span class="en">Observed so far</span><span class="ko">지금까지 관찰</span></span><span class="en">Removing latency did not help: 0 s delay was the worst condition (0/10), and even oracle future answers reached only 4/10.</span><span class="ko">지연을 없애도 나아지지 않았습니다. 지연 0초가 가장 나빴고(0/10), 미래 정답(oracle)을 줘도 4/10이었습니다.</span></div><span class="np-arrow" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><div class="np-next"><span class="lab"><span class="en">Next</span><span class="ko">다음 단계</span></span><span class="en">Study when to request a decision, what to reuse, and when to discard a stale answer: the re-planning problem of LLM planners.</span><span class="ko">언제 판단을 요청하고, 무엇을 재사용하며, 오래된 답을 언제 버릴지 연구합니다. LLM planner의 re-planning 문제와 같은 구조입니다.</span></div></div>
-          <div class="np"><div class="np-seen"><span class="lab"><span class="en">Observed so far</span><span class="ko">지금까지 관찰</span></span><span class="en">Imitation caps the model at the teacher (6/10 completion), and reward-only learning from scratch stayed at chance (0.17) in a toy test.</span><span class="ko">모방만으로는 teacher 수준(완주 6/10)이 상한이고, reward만으로 처음부터 학습하면 작은 시험에서 우연 수준(0.17)에 머물렀습니다.</span></div><span class="np-arrow" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><div class="np-next"><span class="lab"><span class="en">Next</span><span class="ko">다음 단계</span></span><span class="en">Compare soft-label training, then use flight outcomes as reward for RL, starting from the supervised model.</span><span class="ko">soft label 학습을 비교한 뒤, supervised 모델에서 출발해 비행 결과를 reward로 쓰는 RL로 확장합니다.</span></div></div>
-          <div class="np"><div class="np-seen"><span class="lab"><span class="en">Observed so far</span><span class="ko">지금까지 관찰</span></span><span class="en">Choosing an unseen maneuver from its description alone worked for only 1 of 6.</span><span class="ko">학습하지 않은 기동을 설명만 보고 고르는 시험은 6개 중 1개만 성공했습니다.</span></div><span class="np-arrow" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><div class="np-next"><span class="lab"><span class="en">Next</span><span class="ko">다음 단계</span></span><span class="en">Find when language descriptions generalize to new skills, and carry these questions to robot task and motion planning.</span><span class="ko">언어 설명이 새 skill로 일반화되는 조건을 찾고, 이 질문을 로봇의 task and motion planning으로 옮깁니다.</span></div></div>
-        </div>
-      </section>
-    </article>
-
-    <!-- 4. Klook -->
-    <article class="project" id="klook" data-title="Enhancing Multilingual Localization Quality via Metric-Driven Prompt Refinement" hidden>
-      <header class="p-head">
-        <div class="p-meta"><span class="date"><span class="en">Sep – Nov 2025</span><span class="ko">2025.09 – 2025.11</span></span><a class="tagbox nlp" href="#tag/nlp"><svg class="ic" aria-hidden="true"><use href="#ic-nlp"/></svg><span class="en">Applied NLP</span><span class="ko">응용 NLP</span></a></div>
-        <h2 class="p-title" tabindex="-1">Enhancing Multilingual Localization Quality via Metric-Driven Prompt Refinement</h2>
-        <div class="partner"><span><span class="en">In collaboration with</span><span class="ko">산학협력</span></span><img src="assets/klook-logo.png" alt="Klook" width="360" height="101" decoding="async"></div>
-        <p class="p-pitch"><span class="en">Klook’s existing pipeline translated travel content into many languages with a single Gemini prompt, which produced unnatural or wrong output in some languages. I analyzed real outputs, classified the error types, and refined the prompts language by language against a quality metric.</span><span class="ko">Klook의 기존 파이프라인은 하나의 Gemini 프롬프트로 여행 콘텐츠를 여러 언어로 번역했고, 일부 언어에서 부자연스럽거나 틀린 결과가 나왔습니다. 실제 출력을 분석해 오류 유형을 분류하고, 품질 지표를 기준으로 언어별 프롬프트를 개선했습니다.</span></p>
-      </header>
-      <section class="p-sec">
-        <h3 class="p-h"><span class="hn">01</span><span class="en">Approach</span><span class="ko">접근</span></h3>
-        <figure class="fig reveal"><a class="fig-frame wide" href="assets/fig-klook-pipeline.svg" target="_blank" rel="noopener"><img src="assets/fig-klook-pipeline.svg" alt="Pipeline: single-prompt translation, error analysis, error-aware prompts, BLEURT evaluation, production" width="2000" height="420" loading="lazy" decoding="async"></a><figcaption><span class="en"><b>Figure.</b> From one shared prompt to error-aware prompts for each language. Errors in Gemini’s translations were sorted into types, and the patterns were built into per-language prompts.</span><span class="ko"><b>그림.</b> 모든 언어에 같은 프롬프트를 쓰던 방식에서 언어별 error-aware 프롬프트로. Gemini 번역의 오류를 유형별로 나누고, 그 패턴을 언어별 프롬프트에 반영했습니다.</span></figcaption></figure>
-      </section>
-      <section class="p-sec">
-        <h3 class="p-h"><span class="hn">02</span><span class="en">Results</span><span class="ko">결과</span></h3>
-        <ul class="kpis">
-          <li class="kpi"><div class="v">0.687→0.813</div><div class="k">BLEURT</div></li>
-          <li class="kpi"><div class="v"><span class="en">Deployed</span><span class="ko">실서비스</span></div><div class="k"><span class="en">in Klook’s translation pipeline</span><span class="ko">Klook 번역 파이프라인에 적용</span></div></li>
-        </ul>
-        <div class="figs">
-        <figure class="viz reveal">
-          <p class="viz-title"><span class="en">Error types found in real outputs</span><span class="ko">실제 출력에서 찾은 오류 유형</span></p>
-          <p class="viz-sub"><span class="en">Gemini, single prompt for every language · Korean examples</span><span class="ko">Gemini, 모든 언어에 같은 프롬프트 · 한국어 예시</span></p>
-          <div class="errs">
-            <div class="err"><div class="etype">GLOSSARY ISSUE</div>
-              <div class="erow"><span class="lab"><span class="en">Glossary</span><span class="ko">용어집</span></span><span class="val">피르스트 산</span></div>
-              <div class="erow bad"><span class="lab"><span class="en">Model</span><span class="ko">모델 출력</span></span><span class="val">First 산</span></div>
-              <p class="enote"><span class="en">The place name was left in English instead of the glossary term.</span><span class="ko">용어집 표기 대신 영어 지명을 그대로 남겼습니다.</span></p></div>
-            <div class="err"><div class="etype">LOCALE CONVENTION ISSUE</div>
-              <div class="erow"><span class="lab"><span class="en">Source</span><span class="ko">원문</span></span><span class="val">Ginja de Óbidos</span></div>
-              <div class="erow bad"><span class="lab"><span class="en">Model</span><span class="ko">모델 출력</span></span><span class="val">진자 드 오비두스</span></div>
-              <p class="enote"><span class="en">Transliterated by sound instead of following Korean localization conventions.</span><span class="ko">현지화 관례를 따르지 않고 발음 그대로 옮겼습니다.</span></p></div>
-            <div class="err"><div class="etype">LOCALE CONVENTION ISSUE</div>
-              <div class="erow"><span class="lab"><span class="en">Source</span><span class="ko">원문</span></span><span class="val">overseas expansion</span></div>
-              <div class="erow bad"><span class="lab"><span class="en">Model</span><span class="ko">모델 출력</span></span><span class="val">해외 팽창</span></div>
-              <p class="enote"><span class="en">Translated too literally for the context.</span><span class="ko">문맥에 비해 지나치게 직역했습니다.</span></p></div>
-          </div>
-        </figure>
-        </div>
-        <p class="p-lead"><span class="en">What I took from it: an improvement means the most when it reaches real users.</span><span class="ko">배운 점: 실험에서의 개선은 실제 사용자에게 닿을 때 가장 큰 의미를 갖습니다.</span></p>
-        <p class="note"><span class="en">Klook logo: Wikimedia Commons (CC BY-SA 4.0).</span><span class="ko">Klook 로고: Wikimedia Commons (CC BY-SA 4.0).</span></p>
-      </section>
-    </article>
-
-    <!-- 5. VSR -->
-    <article class="project" id="vsr" data-title="Visual Speech Recognition with T5-Based Neural Post-Editing for Robust Text Recovery" hidden>
-      <header class="p-head">
-        <div class="p-meta"><span class="date"><span class="en">Jun – Sep 2025</span><span class="ko">2025.06 – 2025.09</span></span><a class="tagbox nlp" href="#tag/nlp"><svg class="ic" aria-hidden="true"><use href="#ic-nlp"/></svg><span class="en">Applied NLP</span><span class="ko">응용 NLP</span></a></div>
-        <h2 class="p-title" tabindex="-1">Visual Speech Recognition with T5-Based Neural Post-Editing for Robust Text Recovery</h2>
-        <p class="p-sub"><span class="en">Team rAIse (5 members) · SOWON HOPE Expo 2025, Kwangwoon Univ.</span><span class="ko">rAIse 팀 (5인) · 2025 소원 H.O.P.E. 창의보조공학 경진대회, 광운대학교</span></p>
-        <p class="p-links"><a class="btn" href="assets/VSR_poster.pdf" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg><span class="en">Poster</span><span class="ko">포스터</span></a></p>
-        <p class="p-pitch"><span class="en">Lip-reading output often distorts whole sentence structure (e.g., ‘보내니까 좋다’ recognized as ‘보낸이였어’), so tokens no longer align with the target and token-level correction such as BERT masking cannot recover the sentence. We built a two-stage pipeline in which a T5 Seq2Seq post-editor regenerates the whole sentence.</span><span class="ko">립리딩 출력은 ‘보내니까 좋다’를 ‘보낸이였어’로 인식하는 것처럼 문장 구조 자체가 왜곡되는 경우가 많아, 정답 문장과 토큰이 대응하지 않고 BERT masking 같은 토큰 단위 교정으로는 복원할 수 없습니다. 저희는 T5 Seq2Seq 후처리 모델이 문장 전체를 다시 생성하는 2단계 파이프라인을 만들었습니다.</span></p>
-      </header>
-      <section class="p-sec">
-        <h3 class="p-h"><span class="hn">01</span><span class="en">Approach</span><span class="ko">접근</span></h3>
-        <figure class="fig reveal"><a class="fig-frame narrow" href="assets/vsr-flowchart.png" target="_blank" rel="noopener"><img src="assets/vsr-flowchart.png" alt="Flow chart: input, preprocessing, lip-reading model, raw output, T5 sentence correction module, corrected output" width="1488" height="1226" loading="lazy" decoding="async"></a><figcaption><span class="en"><b>Figure.</b> System flow. The lip-reading model turns preprocessed video into a raw sentence, and a fine-tuned T5 module corrects it into the final output.</span><span class="ko"><b>그림.</b> 시스템 흐름. 립리딩 모델이 전처리된 영상을 1차 문장으로 바꾸고, fine-tuned T5 모듈이 이를 교정해 최종 결과를 만듭니다.</span></figcaption></figure>
-        <p class="pipe-note"><span class="en"><b>Staged training.</b> The post-editor first learns from 2.2M public sentences (spelling and grammar, speech-recognition post-editing, and over-correction data; 5 epochs), then from about 3,000 pairs built by matching the lip-reading model’s own outputs to reference sentences (10 epochs).</span><span class="ko"><b>단계적 학습.</b> 후처리 모델은 먼저 220만 건의 공개 데이터(맞춤법·문법, 음성인식 후처리, 과교정 검증; 5 epoch)로, 다음으로 립리딩 모델의 실제 출력을 정답 문장과 짝지어 만든 약 3,000쌍(10 epoch)으로 학습했습니다.</span></p>
-      </section>
-      <section class="p-sec">
-        <h3 class="p-h"><span class="hn">02</span><span class="en">Results</span><span class="ko">결과</span></h3>
-        <ul class="kpis">
-          <li class="kpi"><div class="v">19.42→16.96%</div><div class="k"><span class="en">character error rate (CER), 12.7% relative</span><span class="ko">문자 오류율 (CER), 상대 12.7% 감소</span></div></li>
-          <li class="kpi"><div class="v">0.8857→0.9172</div><div class="k">BERTScore F1</div></li>
-        </ul>
-        <figure class="fig reveal"><a class="fig-frame wide" href="assets/vsr-demo.png" target="_blank" rel="noopener"><img src="assets/vsr-demo.png" alt="Gradio demo: lip-reading model and fine-tuned T5 model with inference and correction results" width="1400" height="1093" loading="lazy" decoding="async"></a><figcaption><span class="en"><b>Figure.</b> Gradio demo. The lip-reading model (80.3M parameters) transcribes the video, and the fine-tuned T5 post-editor (220.1M) corrects the sentence.</span><span class="ko"><b>그림.</b> Gradio 데모. 립리딩 모델(파라미터 8,030만 개)이 영상을 문장으로 옮기고, fine-tuned T5 후처리 모델(2억 2,010만 개)이 그 문장을 교정합니다.</span></figcaption></figure>
-        <div class="figs">
-        <figure class="viz reveal" id="vsr-fig">
-          <p class="viz-title"><span class="en">Post-editing, before and after</span><span class="ko">후처리 전후 비교</span></p>
-          <p class="viz-sub"><span class="en">Real examples from our demo · Korean</span><span class="ko">데모의 실제 예시 · 한국어</span></p>
-          <div class="vsr-key"><span><del>삭제</del> <span class="en">removed</span><span class="ko">지운 글자</span></span><span><ins>추가</ins> <span class="en">inserted by the post-editor</span><span class="ko">후처리 모델이 넣은 글자</span></span></div>
-          <div class="vsr-box"><div class="vsr-lab"><span class="en">Lip-reading output</span><span class="ko">립리딩 출력</span></div><div class="vsr-txt" id="vsr-raw" lang="ko"></div></div>
-          <div class="vsr-box"><div class="vsr-lab"><span class="en">After T5 post-editing</span><span class="ko">T5 후처리 결과</span></div><div class="vsr-txt" id="vsr-fix" lang="ko"></div><p class="vsr-gloss" id="vsr-gloss"></p></div>
-          <div class="vsr-ctl"><span class="count" id="vsr-count">1 / 3</span><button class="btn" type="button" id="vsr-next"><span class="en">Next example</span><span class="ko">다음 예시</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></div>
-        </figure>
-        </div>
-        <p class="p-lead"><span class="en">The system won the Encouragement Award at SOWON HOPE Expo 2025. Its remaining limits, real-time latency and noisy conditions, led me to the efficiency questions I study now.</span><span class="ko">이 시스템으로 2025 소원 H.O.P.E. 창의보조공학 경진대회에서 장려상을 받았습니다. 남은 한계였던 실시간 처리와 소음 환경은 지금 연구하는 효율성 문제로 이어졌습니다.</span></p>
-      </section>
-    </article>
-
-    <nav class="pnav" id="pnav" aria-label="More projects"></nav>
-  </div>
-</div><!-- /detail -->
 </main>
 
 <div class="wrap">
@@ -921,177 +727,6 @@ footer button:hover{color:var(--ink)}
     el.addEventListener('blur', tipHide);
   }
 
-  /* ---------- svg helpers ---------- */
-  const NS = 'http://www.w3.org/2000/svg';
-  function s(tag, attrs, parent) {
-    const e = d.createElementNS(NS, tag);
-    for (const k in attrs) e.setAttribute(k, attrs[k]);
-    if (parent) parent.append(e);
-    return e;
-  }
-  function txt(parent, x, y, str, attrs) { const e = s('text', Object.assign({ x, y }, attrs), parent); e.textContent = str; return e; }
-  const col = c => `var(--${c === 'n' ? 'neutral' : c})`;
-  function mount(el, draw) {
-    let w = 0;
-    const render = () => { const nw = Math.round(el.clientWidth); if (!nw) return; w = nw; draw(el, nw); };
-    new ResizeObserver(() => { if (Math.round(el.clientWidth) !== w) render(); }).observe(el);
-    redraws.push(render);
-    render();
-  }
-  function fillTable(tbl, head, rows) {
-    tbl.replaceChildren();
-    const hr = tbl.createTHead().insertRow();
-    head.forEach(h => { const th = d.createElement('th'); th.scope = 'col'; th.textContent = h; hr.append(th); });
-    const tb = tbl.createTBody();
-    rows.forEach(r => { const row = tb.insertRow(); r.forEach(c => { row.insertCell().textContent = c; }); });
-  }
-  // Bar with a 4px rounded data-end and a square baseline end.
-  function barPath(x, y, w, h) {
-    const r = Math.min(4, w, h / 2);
-    return `M${x},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h - r}Q${x + w},${y + h} ${x + w - r},${y + h}H${x}Z`;
-  }
-  /* ---------- figure: 3D spatial QA accuracy along the trace ---------- */
-  const QA_X = [0, 25, 50, 75, 100];
-  const QA = [
-    { en: 'Relationship', ko: 'Relationship', c: 's1', v: [12, 40, 74, 74, 88] },
-    { en: 'Implicit', ko: 'Implicit', c: 's2', v: [18, 26, 29, 28, 31] },
-  ];
-  function drawQA(el, W) {
-    const H = W < 480 ? 240 : 270, m = { l: 40, r: W < 480 ? 92 : 112, t: 14, b: 44 };
-    const pw = W - m.l - m.r, ph = H - m.t - m.b;
-    const x = v => m.l + v / 100 * pw, y = v => m.t + ph - v / 100 * ph;
-    const svg = s('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', tabindex: 0,
-      'aria-label': t('Line chart: forced-answer accuracy along the reasoning trace. Use left and right arrow keys to read values.', '선 그래프: reasoning 위치별 강제 답변 정확도. 좌우 화살표 키로 값을 읽을 수 있습니다.') });
-    [0, 25, 50, 75, 100].forEach(v => { s('line', { class: v ? 'gl' : 'bl', x1: m.l, x2: m.l + pw, y1: y(v), y2: y(v) }, svg); txt(svg, m.l - 8, y(v) + 4, v + '%', { class: 'tk', 'text-anchor': 'end' }); });
-    QA_X.forEach(v => txt(svg, x(v), m.t + ph + 17, v + '%', { class: 'tk', 'text-anchor': 'middle' }));
-    txt(svg, m.l + pw, H - 4, t('Position in the reasoning trace →', 'reasoning trace 내 위치 →'), { class: 'ttl', 'text-anchor': 'end' });
-    const xh = s('line', { class: 'xhair', x1: 0, x2: 0, y1: m.t, y2: m.t + ph, visibility: 'hidden' }, svg);
-    QA.forEach(sr => {
-      s('path', { class: `line st-${sr.c}`, d: sr.v.map((v, i) => `${i ? 'L' : 'M'}${x(QA_X[i])},${y(v)}`).join('') }, svg);
-      sr.v.forEach((v, i) => { s('circle', { class: 'f-surf', cx: x(QA_X[i]), cy: y(v), r: 6 }, svg); s('circle', { class: `f-${sr.c}`, cx: x(QA_X[i]), cy: y(v), r: 4 }, svg); });
-      const last = sr.v[sr.v.length - 1];
-      txt(svg, x(100) + 10, y(last) + 4, `${t(sr.en, sr.ko)} ${last}%`, { class: 'lbl' });
-    });
-    let idx = -1;
-    const showAt = (i, cx, cy) => {
-      idx = i;
-      xh.setAttribute('x1', x(QA_X[i])); xh.setAttribute('x2', x(QA_X[i])); xh.setAttribute('visibility', 'visible');
-      tipShow(cx, cy, t(`At ${QA_X[i]}% of the trace`, `trace의 ${QA_X[i]}% 지점`), QA.map(sr => ({ v: sr.v[i] + '%', k: t(sr.en, sr.ko), c: col(sr.c) })));
-    };
-    const hide = () => { xh.setAttribute('visibility', 'hidden'); tipHide(); };
-    const fromPointer = e => {
-      const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * (W / r.width);
-      showAt(Math.max(0, Math.min(4, Math.round((px - m.l) / pw * 4))), e.clientX, e.clientY);
-    };
-    svg.addEventListener('pointermove', fromPointer);
-    svg.addEventListener('pointerdown', fromPointer);
-    svg.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hide(); });
-    svg.addEventListener('blur', hide);
-    svg.addEventListener('keydown', e => {
-      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      e.preventDefault();
-      const i = Math.max(0, Math.min(4, idx < 0 ? 0 : idx + (e.key === 'ArrowRight' ? 1 : -1)));
-      const r = svg.getBoundingClientRect();
-      showAt(i, r.left + x(QA_X[i]) * (r.width / W), r.top + m.t);
-    });
-    el.replaceChildren(svg);
-    fillTable($('#qa-table'), [t('Position', '위치'), 'Relationship', 'Implicit'], QA_X.map((p, i) => [p + '%', QA[0].v[i] + '%', QA[1].v[i] + '%']));
-  }
-  mount($('#qa-chart'), drawQA);
-
-  /* ---------- figure: flight completion by condition ---------- */
-  const FLY = [
-    { en: 'Rule teacher, applied every scene', ko: 'Rule teacher, 매 장면 직접 적용', n: 6, of: 10 },
-    { en: 'Rule teacher, via the decision pipeline', ko: 'Rule teacher, 판단 호출 경로 사용', n: 3, of: 10 },
-    { en: '… same pipeline, 0 s latency', ko: '… 같은 경로, 지연 0초', n: 0, of: 10 },
-    { en: '… same pipeline, oracle future answers', ko: '… 같은 경로, 미래 정답(oracle)', n: 4, of: 10 },
-    { en: 'Laya, pretrained', ko: 'Laya, 사전학습 상태', n: 0, of: 10 },
-    { en: 'Laya, fine-tuned (mine)', ko: 'Laya, fine-tuned (본 연구)', n: 7, of: 20, hl: true },
-  ];
-  function drawFly(el, W) {
-    const rowH = 44, m = { l: 1, r: 92, t: 6, b: 26 }, pw = W - m.l - m.r, H = m.t + FLY.length * rowH + m.b;
-    const x = v => m.l + v / 100 * pw;
-    const svg = s('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t('Bar chart of flight completion rate by condition', '조건별 비행 완주율 막대 그래프') });
-    [25, 50, 75, 100].forEach(v => { s('line', { class: 'gl', x1: x(v), x2: x(v), y1: m.t, y2: H - m.b }, svg); txt(svg, x(v), H - 8, v + '%', { class: 'tk', 'text-anchor': 'middle' }); });
-    s('line', { class: 'bl', x1: x(0), x2: x(0), y1: m.t, y2: H - m.b }, svg);
-    txt(svg, x(0), H - 8, '0%', { class: 'tk' });
-    FLY.forEach((f, i) => {
-      const y0 = m.t + i * rowH, pct = Math.round(f.n / f.of * 100), label = t(f.en, f.ko);
-      const g = s('g', { class: 'barrow', tabindex: 0, role: 'img', 'aria-label': `${label}: ${pct}% (${f.n}/${f.of})` }, svg);
-      s('rect', { class: 'hit', x: 0, y: y0, width: W, height: rowH, rx: 6 }, g);
-      txt(g, x(0) + 6, y0 + 15, label, { class: f.hl ? 'lbl strong' : 'lbl' });
-      const bw = x(pct) - x(0);
-      if (bw > 0) s('path', { class: `bar ${f.hl ? 'f-s1' : 'f-n'}`, d: barPath(x(0), y0 + 22, bw, 14) }, g);
-      txt(g, x(pct) + 8, y0 + 33, `${pct}% · ${f.n}/${f.of}`, { class: f.hl ? 'lbl strong tk' : 'lbl tk' });
-      hover(g, () => [label, [{ v: `${pct}%`, k: t(`${f.n} of ${f.of} flights completed`, `${f.of}회 중 ${f.n}회 완주`), c: f.hl ? 'var(--s1)' : 'var(--neutral)' }]]);
-    });
-    el.replaceChildren(svg);
-    fillTable($('#fly-table'), [t('Condition', '조건'), t('Completed', '완주'), t('Rate', '비율')], FLY.map(f => [t(f.en, f.ko), `${f.n}/${f.of}`, Math.round(f.n / f.of * 100) + '%']));
-  }
-  mount($('#fly-chart'), drawFly);
-
-  /* ---------- VSR before/after demo ---------- */
-  const VSR = [
-    { raw: '난 여행을 가면 많이 돌아다니 계곡보다 주시는 걸 좋아하는 편이야', fix: '난 여행을 가면 많이 돌아다니는 것보다 쉬는 걸 좋아하는 편이야.', gloss: 'When I travel, I prefer resting to walking around a lot.' },
-    { raw: '다음 주에 휴가를 싫건데 뭐라 할지 아직 안 좋아있어', fix: '다음 주에 휴가를 쓸 건데 뭐라 할지 아직 안 정했어.', gloss: "I'm taking leave next week, but I haven't decided what to say yet." },
-    { raw: '야구에서 공물 던지는 사람을 투수으라고 불러요', fix: '야구에서 공을 던지는 사람을 투수라고 불러요.', gloss: 'In baseball, the person who throws the ball is called the pitcher.' },
-  ];
-  // Character-level LCS diff: [{t:'=', s}, {t:'-', s}, {t:'+', s}]
-  function diff(a, b) {
-    const Ac = Array.from(a), Bc = Array.from(b), n = Ac.length, m = Bc.length;
-    const L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
-    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = Ac[i] === Bc[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
-    const ops = [];
-    const push = (tp, c) => { const o = ops[ops.length - 1]; if (o && o.t === tp) o.s += c; else ops.push({ t: tp, s: c }); };
-    let i = 0, j = 0;
-    while (i < n && j < m) {
-      if (Ac[i] === Bc[j]) { push('=', Ac[i]); i++; j++; }
-      else if (L[i + 1][j] >= L[i][j + 1]) push('-', Ac[i++]);
-      else push('+', Bc[j++]);
-    }
-    while (i < n) push('-', Ac[i++]);
-    while (j < m) push('+', Bc[j++]);
-    return ops;
-  }
-  console.assert(VSR.every(v => {
-    const o = diff(v.raw, v.fix);
-    return o.filter(p => p.t !== '+').map(p => p.s).join('') === v.raw && o.filter(p => p.t !== '-').map(p => p.s).join('') === v.fix;
-  }), 'VSR diff self-check failed');
-
-  const rawEl = $('#vsr-raw'), fixEl = $('#vsr-fix'), glossEl = $('#vsr-gloss'), countEl = $('#vsr-count');
-  let vi = 0, timer = 0;
-  function renderOps(el, ops, keep, tag) {
-    el.replaceChildren(...ops.filter(o => o.t === '=' || o.t === keep).map(o => {
-      if (o.t === '=') return d.createTextNode(o.s);
-      const e = d.createElement(tag); e.textContent = o.s; return e;
-    }));
-  }
-  function showVSR(animate) {
-    clearInterval(timer);
-    const v = VSR[vi], ops = diff(v.raw, v.fix);
-    countEl.textContent = `${vi + 1} / ${VSR.length}`;
-    glossEl.textContent = lang === 'en' ? v.gloss : '';
-    renderOps(rawEl, ops, '-', 'del');
-    if (!animate || reduce) { renderOps(fixEl, ops, '+', 'ins'); return; }
-    const chars = [];
-    ops.forEach(o => { if (o.t !== '-') Array.from(o.s).forEach(c => chars.push([c, o.t === '+'])); });
-    fixEl.replaceChildren();
-    let k = 0, node = null, isIns = null;
-    timer = setInterval(() => {
-      if (k >= chars.length) { clearInterval(timer); return; }
-      const [c, ins] = chars[k++];
-      if (node === null || ins !== isIns) {
-        isIns = ins;
-        node = ins ? fixEl.appendChild(d.createElement('ins')) : fixEl.appendChild(d.createTextNode(''));
-      }
-      if (ins) node.textContent += c; else node.appendData(c);
-    }, 45);
-  }
-  $('#vsr-next').addEventListener('click', () => { vi = (vi + 1) % VSR.length; showVSR(true); });
-  showVSR(false);
-  redraws.push(() => { glossEl.textContent = lang === 'en' ? VSR[vi].gloss : ''; });
-  new IntersectionObserver(([e], obs) => { if (e.isIntersecting) { showVSR(true); obs.disconnect(); } }, { threshold: 0.5 }).observe($('#vsr-fig'));
-
   /* ---------- get in touch: the mail link also copies the address ---------- */
   const contact = $('#contact');
   let contactTimer;
@@ -1112,55 +747,23 @@ footer button:hover{color:var(--ink)}
   }));
 
   /* ---------- project list: filter by research interest ---------- */
-  const filters = $$('.filter'), cards = $$('.pcard'), groups = $$('.pgroup');
+  const filters = $$('.filter'), cards = $$('.pitem'), groups = $$('.pgroup');
   function setFilter(f) {
     if (!filters.some(b => b.dataset.f === f)) f = 'all';
     filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
     cards.forEach(c => { c.hidden = f !== 'all' && !c.dataset.tags.split(' ').includes(f); });
-    groups.forEach(g => { g.hidden = !g.querySelector('.pcard:not([hidden])'); });
+    groups.forEach(g => { g.hidden = !g.querySelector('.pitem:not([hidden])'); });
   }
   filters.forEach(b => b.addEventListener('click', () => setFilter(b.dataset.f)));
 
-  /* ---------- router: #projects/<id> opens a project page, #tag/<key> filters the list, anything else shows the home page ---------- */
-  const home = $('#home'), detail = $('#detail'), pnav = $('#pnav'), arts = $$('#detail .project'), BASE_TITLE = d.title;
-  let homeY = 0, current = null;
-  // View switches jump; the page-wide smooth scrolling is for in-page anchors only.
+  /* ---------- router: #projects/<id> scrolls to that project, #tag/<key> filters the list ---------- */
   const jump = fn => { root.style.scrollBehavior = 'auto'; fn(); root.style.scrollBehavior = ''; };
-  function pnavLink(a, dir) {
-    const el = d.createElement('a'); el.href = '#projects/' + a.id; el.className = 'pn ' + dir;
-    const k = d.createElement('span'); k.className = 'pn-k'; k.textContent = dir === 'prev' ? t('← Previous', '← 이전 프로젝트') : t('Next →', '다음 프로젝트 →');
-    const b = d.createElement('b'); b.textContent = a.dataset.title;
-    el.append(k, b); return el;
-  }
-  function renderPnav() {
-    if (!current) return;
-    const i = arts.indexOf(current);
-    pnav.replaceChildren(...[arts[i - 1] && pnavLink(arts[i - 1], 'prev'), arts[i + 1] && pnavLink(arts[i + 1], 'next')].filter(Boolean));
-  }
-  redraws.push(renderPnav);
   function route() {
     const m = location.hash.match(/^#projects\/([\w-]+)$/);
-    const art = m && arts.find(a => a.id === m[1]);
-    if (art) {
-      if (!current) homeY = scrollY;
-      current = art;
-      home.hidden = true; detail.hidden = false;
-      arts.forEach(a => { a.hidden = a !== art; });
-      d.title = `${art.dataset.title} | Seungho Lee`;
-      renderPnav();
-      tipHide();
-      jump(() => scrollTo(0, 0));
-      $('.p-title', art).focus({ preventScroll: true });
-      return;
-    }
-    const wasDetail = current !== null;
-    current = null;
-    detail.hidden = true; home.hidden = false; d.title = BASE_TITLE;
+    const item = m && d.getElementById('p-' + m[1]);
+    if (item) { setFilter('all'); jump(() => item.scrollIntoView({ block: 'center' })); return; }
     const tag = location.hash.match(/^#tag\/(\w+)$/);
-    if (tag) { setFilter(tag[1]); jump(() => $('#projects').scrollIntoView()); return; }
-    if (!wasDetail) return;  // plain in-page anchors scroll on their own
-    const target = location.hash.length > 1 && d.getElementById(location.hash.slice(1));
-    jump(() => (target ? target.scrollIntoView() : scrollTo(0, homeY)));
+    if (tag) { setFilter(tag[1]); jump(() => $('#projects').scrollIntoView()); }
   }
   addEventListener('hashchange', route);
   route();
