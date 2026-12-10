@@ -475,13 +475,12 @@ footer button:hover{color:var(--ink)}
     <div class="pgroup">
     <div class="plist">
       <article class="pitem reveal" id="p-quadrotor" data-tags="embodied reasoning">
-        <div class="pthumb"><img src="assets/fig-quadrotor-pipeline.svg" alt="Quadrotor system with a language decision model and a 500 Hz controller" loading="lazy" decoding="async"></div>
+        <div class="pthumb"><img src="assets/drone-distill.png" alt="Loop: the MuJoCo scene, a PPO teacher's soft labels, the labels rewritten for instructions such as Stop now, and the Laya student reading the scene as text and choosing a maneuver" loading="lazy" decoding="async"></div>
         <div class="pbody">
-          <h3>Hierarchical Decision-Making and Reinforcement Learning for Quadrotor Navigation</h3>
-          <p class="pmeta"><span class="date"><span class="en">Oct 2026 – Present</span><span class="ko">2026.10 – 현재</span></span></p>
-          <p class="pdesc"><span class="en">What does it take for a language model’s correct high-level decision to become a successful flight? A fine-tuned decision model chooses maneuvers for a 500 Hz controller in MuJoCo.</span><span class="ko">언어 모델의 올바른 상위 판단이 성공한 비행으로 이어지려면 무엇이 필요한지 연구합니다. MuJoCo에서 fine-tuning한 판단 모델이 기동을 고르면 500Hz 제어기가 실행합니다.</span></p>
-          <div class="ptags"><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-embodied"/></svg><span class="en">Embodied Agents</span><span class="ko">Embodied Agent</span></span><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-reasoning"/></svg><span class="en">Efficient Reasoning</span><span class="ko">효율적 추론</span></span><span class="badge"><span class="en">Ongoing</span><span class="ko">진행 중</span></span></div>
-          
+          <h3>Distilling RL Policies into a Language Model for Instruction-Following Quadrotor Navigation</h3>
+          <p class="pmeta"><span class="date"><span class="en">Oct – Dec 2026</span><span class="ko">2026.10 – 2026.12</span></span> · <span class="en">Team project</span><span class="ko">팀 프로젝트</span></p>
+          <p class="pdesc"><span class="en">Distilled a 52 KB PPO policy into a 320M-parameter language model that flies as well as its teacher and follows instructions mid-flight: 94% of unseen prohibitions, vs. 42–45% for an MLP trained on the same data.</span><span class="ko">52 KB PPO 정책을 3억 2천만 파라미터 언어 모델로 증류해 teacher만큼 날게 하고, 비행 중 자연어 지시도 따르게 했습니다. 처음 듣는 금지 지시를 94% 따랐고, 같은 데이터로 학습한 MLP는 42–45%였습니다.</span></p>
+          <div class="ptags"><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-embodied"/></svg><span class="en">Embodied Agents</span><span class="ko">Embodied Agent</span></span><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-reasoning"/></svg><span class="en">Efficient Reasoning</span><span class="ko">효율적 추론</span></span></div>
         </div>
       </article>
       <article class="pitem reveal" id="p-spatial-cot" data-tags="reasoning embodied">
