@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seungho Lee | Personal Page</title>
-<meta name="description" content="Seungho Lee is an undergraduate student at Hankuk University of Foreign Studies (HUFS) and a research intern at the Language Intelligence Lab, working on efficient reasoning, data-efficient learning, and reasoning for embodied agents.">
+<meta name="description" content="Seungho Lee is an undergraduate student at Hankuk University of Foreign Studies (HUFS) and a research intern at the Interactive Machine Learning Lab at POSTECH, working on efficient reasoning, data-efficient learning, and reasoning for embodied agents.">
 <meta name="author" content="Seungho Lee">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
@@ -166,8 +166,9 @@ html.ko .sec h2{letter-spacing:-.02em}
 .entry .e-desc{margin:10px 0 0;color:var(--ink-2);font-size:15px;line-height:1.55}
 .e-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .logo{width:52px;height:52px;object-fit:contain}
-:root[data-theme="dark"] .logo{filter:brightness(0) invert(1);opacity:.85}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo{filter:brightness(0) invert(1);opacity:.85}}
+.logo.logo-word{width:124px;height:auto;margin-top:6px}
+:root[data-theme="dark"] .logo:not(.keep-color){filter:brightness(0) invert(1);opacity:.85}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo:not(.keep-color){filter:brightness(0) invert(1);opacity:.85}}
 @media(max-width:600px){.entry{flex-wrap:wrap}.entry .when{order:-1;width:100%;padding:0}.e-side{order:-1;width:100%;flex-direction:row;align-items:center;justify-content:space-between}.e-side .when{width:auto}}
 .entry.fold{display:block;padding:0}
 .fold-btn{display:flex;align-items:flex-start;gap:16px;width:100%;padding:18px 20px;border:0;border-radius:14px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
@@ -429,7 +430,7 @@ footer button:hover{color:var(--ink)}
         <img src="assets/profile.jpg" alt="Portrait of Seungho Lee" width="720" height="960" decoding="async" onerror="this.remove()">
       </div>
       <div class="bio reveal">
-        <p><span class="en">Hi! I'm an undergraduate student in Language &amp; AI at <b>Hankuk University of Foreign Studies (HUFS)</b> and a research intern at the <b>Language Intelligence Lab</b>, advised by <b>Prof. Jun-Hyung Park</b>.</span><span class="ko">안녕하세요! 저는 <b>한국외국어대학교</b> Language &amp; AI 융합학부에 재학 중이며, <b>박준형 교수님</b>이 지도하시는 <b>Language Intelligence Lab</b>에서 학부 연구 인턴으로 연구하고 있습니다.</span></p>
+        <p><span class="en">Hi! I'm an undergraduate student in Language &amp; AI at <b>Hankuk University of Foreign Studies (HUFS)</b> and a research intern at the <b>Interactive Machine Learning Lab</b> at POSTECH, advised by <b>Prof. Kwang-Sung Jun</b>.</span><span class="ko">안녕하세요! 저는 <b>한국외국어대학교</b> Language &amp; AI 융합학부에 재학 중이며, 포항공과대학교 <b>전광성 교수님</b>이 지도하시는 <b>Interactive Machine Learning Lab</b>에서 학부 연구 인턴으로 연구하고 있습니다.</span></p>
         <p><span class="en">My research focuses on making AI models efficient by understanding what they actually need: <b>how much computation and data does a model really need to perform well, and how can we give it just that?</b> I look inside models during inference and training, and I measure real costs such as tokens and GPU energy alongside accuracy. My research interests span three directions:</span><span class="ko">제 연구는 모델에게 실제로 무엇이 필요한지 이해해 AI를 효율적으로 만드는 데 초점을 둡니다. <b>모델이 잘 작동하려면 계산과 데이터가 실제로 얼마나 필요하고, 어떻게 딱 그만큼만 줄 수 있을까?</b> 이를 위해 추론과 학습 중 모델 내부를 들여다보고, 정확도와 함께 토큰·GPU 에너지 같은 실제 비용을 측정합니다. 관심 분야는 다음 세 방향입니다.</span></p>
         <ul class="focus">
           <li><span class="ic-tile" aria-hidden="true"><svg class="ic"><use href="#ic-reasoning"/></svg></span><b><span class="en">Efficient Reasoning</span><span class="ko">효율적 추론</span></b><span class="desc"><span class="en">Models increasingly think before they answer, yet more test-time computation is not always better. I am interested in how much a model needs to think and how cheaply it can do so, with statistical guarantees on the quality of its answers.</span><span class="ko">모델은 점점 더 ‘생각한 뒤’ 답하지만, 테스트 시점의 계산이 많다고 늘 좋은 것은 아닙니다. 저는 모델이 얼마나 생각해야 하는지, 그리고 답의 품질을 통계적으로 보장하면서 그 계산을 얼마나 가볍게 할 수 있는지에 관심이 있습니다.</span></span></li>
@@ -452,6 +453,7 @@ footer button:hover{color:var(--ink)}
   <div class="wrap">
     <h2 id="news-h" class="reveal"><span class="en">News</span><span class="ko">소식</span></h2>
     <ul class="news reveal">
+      <li><time datetime="2026-12"><span class="en">Dec 2026</span><span class="ko">2026.12</span></time><span><span class="en">Joined the <b>Interactive Machine Learning Lab</b> at POSTECH as an undergraduate research intern, advised by Prof. Kwang-Sung Jun.</span><span class="ko">포항공과대학교 <b>Interactive Machine Learning Lab</b>에 학부 연구 인턴으로 합류했습니다 (지도교수: 전광성 교수).</span></span></li>
       <li><time datetime="2026-06"><span class="en">Jun 2026</span><span class="ko">2026.06</span></time><span><span class="en">Selected for the <b>National Scholarship for Science and Engineering</b> by the Ministry of Science and ICT (MSIT), a full-tuition scholarship awarded for academic merit.</span><span class="ko">학업 우수(academic merit)를 인정받아 과학기술정보통신부 <b>국가우수장학생(이공계)</b>으로 선발되었습니다 (전액 장학).</span></span></li>
       <li><time datetime="2026-01"><span class="en">Jan 2026</span><span class="ko">2026.01</span></time><span><span class="en">Joined the <b>Language Intelligence Lab</b> at HUFS as an undergraduate research intern, advised by Prof. Jun-Hyung Park.</span><span class="ko">한국외대 <b>Language Intelligence Lab</b>에 학부 연구 인턴으로 합류했습니다 (지도교수: 박준형 교수).</span></span></li>
       <li><time datetime="2025-11"><span class="en">Nov 2025</span><span class="ko">2025.11</span></time><span><span class="en">My error-aware prompting method for multilingual localization was adopted in <b>Klook</b>’s production translation pipeline (<a href="#projects/klook">industry collaboration</a>).</span><span class="ko">다국어 현지화를 위해 제가 설계한 error-aware 프롬프팅 방식이 <b>Klook</b> 실서비스 번역 파이프라인에 적용되었습니다 (<a href="#projects/klook">산학협력</a>).</span></span></li>
@@ -582,11 +584,21 @@ footer button:hover{color:var(--ink)}
       <div class="entry">
         <div class="e-main">
           <div class="t"><span class="en">Undergraduate Research Intern</span><span class="ko">학부 연구 인턴</span></div>
-          <div class="s"><span class="en">HUFS, Korea · Language Intelligence Lab · Advisor: Prof. Jun-Hyung Park</span><span class="ko">한국외국어대학교 · Language Intelligence Lab · 지도교수: 박준형 교수</span></div>
-          <p class="e-desc"><span class="en">Investigating LLM reasoning and training efficiency through controlled experiments and ablation studies.</span><span class="ko">통제 실험과 ablation으로 LLM의 추론 및 학습 효율을 연구합니다.</span></p>
+          <div class="s"><span class="en">POSTECH · Interactive Machine Learning Lab · Advisor: Prof. Kwang-Sung Jun</span><span class="ko">포항공과대학교 · Interactive Machine Learning Lab · 지도교수: 전광성 교수</span></div>
         </div>
         <div class="e-side">
-          <div class="when"><span class="en">Jan 2026 – Present</span><span class="ko">2026.01 – 현재</span></div>
+          <div class="when"><span class="en">Dec 2026 – Present</span><span class="ko">2026.12 – 현재</span></div>
+          <img class="logo logo-word keep-color" src="assets/postech-wordmark.png" alt="POSTECH" width="324" height="29" decoding="async">
+        </div>
+      </div>
+      <div class="entry">
+        <div class="e-main">
+          <div class="t"><span class="en">Undergraduate Research Intern</span><span class="ko">학부 연구 인턴</span></div>
+          <div class="s"><span class="en">HUFS · Language Intelligence Lab · Advisor: Prof. Jun-Hyung Park</span><span class="ko">한국외국어대학교 · Language Intelligence Lab · 지도교수: 박준형 교수</span></div>
+          <p class="e-desc"><span class="en">Investigated LLM reasoning and training efficiency through controlled experiments and ablation studies.</span><span class="ko">통제 실험과 ablation으로 LLM의 추론 및 학습 효율을 연구했습니다.</span></p>
+        </div>
+        <div class="e-side">
+          <div class="when"><span class="en">Jan – Dec 2026</span><span class="ko">2026.01 – 2026.12</span></div>
           <img class="logo" src="assets/hufs-emblem.png" alt="Hankuk University of Foreign Studies emblem" width="192" height="192" decoding="async">
         </div>
       </div>
