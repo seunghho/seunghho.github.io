@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seungho Lee | Personal Page</title>
-<meta name="description" content="Seungho Lee is an undergraduate student at Hankuk University of Foreign Studies (HUFS) and a research intern at the Interactive Machine Learning Lab at POSTECH, working on efficient reasoning, data-efficient learning, and reasoning for embodied agents.">
+<meta name="description" content="Seungho Lee is an undergraduate student at Hankuk University of Foreign Studies (HUFS) and an undergraduate intern at the Interactive Machine Learning Lab at POSTECH, working on efficient reasoning, data-efficient learning, and reasoning for embodied agents.">
 <meta name="author" content="Seungho Lee">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
@@ -18,18 +18,14 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&family=Noto+Sans+KR:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap">
 <script>
-/* Runs before paint: theme + language without a flash. If any script errors, show all content. */
+/* Runs before paint: theme without a flash. If any script errors, show all content. */
 (function () {
   var d = document.documentElement;
   d.classList.add('js');
   window.addEventListener('error', function () { d.classList.remove('js'); });
   try { var th = localStorage.getItem('theme'); if (th === 'light' || th === 'dark') d.setAttribute('data-theme', th); } catch (e) {}
-  var l = null;
-  try { l = new URLSearchParams(location.search).get('lang'); } catch (e) {}
-  if (l !== 'ko' && l !== 'en') { try { l = localStorage.getItem('lang'); } catch (e) {} }
-  if (l === 'ko') { d.classList.add('ko'); d.lang = 'ko'; }
 })();
 </script>
 <style>
@@ -45,7 +41,7 @@
   --glow:rgba(31,58,104,.06);
   --shadow:0 1px 2px rgba(16,16,16,.04),0 10px 30px -12px rgba(16,16,16,.14);
   --btn-bg:#0b0b0b;--btn-ink:#fff;
-  --font:Inter,"Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 @media (prefers-color-scheme:dark){
@@ -80,8 +76,6 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-html.ko body{word-break:keep-all;overflow-wrap:break-word}
-html:not(.ko) .ko,html.ko .en{display:none!important}
 [hidden]{display:none!important}
 ::selection{background:color-mix(in srgb,var(--s1) 28%,transparent)}
 a{color:var(--link);text-decoration:none}
@@ -147,7 +141,6 @@ section[id]{scroll-margin-top:72px}
 .sec{padding-top:80px}
 .sec h2{font-size:clamp(24px,2.6vw,30px);letter-spacing:-.03em;line-height:1.2;margin:0 0 20px;font-weight:650;display:flex;align-items:center;gap:14px}
 .sec h2::after{content:"";flex:1;height:1px;background:var(--line)}
-html.ko .sec h2{letter-spacing:-.02em}
 .sec-lede{font-size:15.5px;color:var(--ink-2);margin:-8px 0 18px}
 .news{list-style:none;padding:0;margin:0}
 .news li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px;color:var(--ink-2);line-height:1.6}
@@ -227,7 +220,6 @@ a.tagbox:hover{text-decoration:none;border-color:var(--s1)}
 .p-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:14px}
 .p-meta .date{font-family:var(--mono);font-size:12px}
 .p-title{font-size:clamp(28px,4vw,42px);letter-spacing:-.035em;line-height:1.14;margin:0 0 10px;font-weight:650;outline:none}
-html.ko .p-title{letter-spacing:-.025em}
 .p-sub{color:var(--ink-2);font-size:16px;margin:0}
 .p-authors{font-size:14.5px;color:var(--muted);margin:8px 0 0}
 .p-authors b{color:var(--ink);font-weight:600}
@@ -403,14 +395,13 @@ footer button:hover{color:var(--ink)}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Seungho Lee, home"><span>Seungho Lee</span></a>
     <nav class="nav-links" aria-label="Sections">
-      <a href="#news"><span class="en">News</span><span class="ko">소식</span></a>
-      <a href="#projects"><span class="en">Projects</span><span class="ko">프로젝트</span></a>
-      <a href="#education"><span class="en">Education</span><span class="ko">학력</span></a>
-      <a href="#honors"><span class="en">Honors</span><span class="ko">수상</span></a>
-      <a href="#experience"><span class="en">Experience</span><span class="ko">연구 경험</span></a>
+      <a href="#news">News</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#honors">Honors</a>
+      <a href="#experience">Experience</a>
     </nav>
     <div class="nav-tools">
-      <button class="tool" id="lang" type="button" lang="ko">한국어</button>
       <button class="tool sq" id="theme" type="button" aria-label="Toggle dark mode"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg></button>
     </div>
   </div>
@@ -424,23 +415,23 @@ footer button:hover{color:var(--ink)}
     <div class="intro">
       <h1 class="name reveal" id="name">Seungho Lee</h1>
       <div class="intro-meta reveal">
-        <p class="role"><span class="en">Undergraduate Student @ HUFS</span><span class="ko">한국외국어대학교 학부생 · 학부 연구 인턴</span></p>
+        <p class="role">Undergraduate Student @ HUFS</p>
       </div>
       <div class="photo reveal">
         <img src="assets/profile.jpg" alt="Portrait of Seungho Lee" width="720" height="960" decoding="async" onerror="this.remove()">
       </div>
       <div class="bio reveal">
-        <p><span class="en">Hi! I'm an undergraduate student in Language &amp; AI at <b>Hankuk University of Foreign Studies (HUFS)</b> and a research intern at the <b>Interactive Machine Learning Lab</b> at POSTECH, advised by <b>Prof. Kwang-Sung Jun</b>.</span><span class="ko">안녕하세요! 저는 <b>한국외국어대학교</b> Language &amp; AI 융합학부에 재학 중이며, 포항공과대학교 <b>전광성 교수님</b>이 지도하시는 <b>Interactive Machine Learning Lab</b>에서 학부 연구 인턴으로 연구하고 있습니다.</span></p>
-        <p><span class="en">My research focuses on making AI models efficient by understanding what they actually need: <b>how much computation and data does a model really need to perform well, and how can we give it just that?</b> I look inside models during inference and training, and I measure real costs such as tokens and GPU energy alongside accuracy. My research interests span three directions:</span><span class="ko">제 연구는 모델에게 실제로 무엇이 필요한지 이해해 AI를 효율적으로 만드는 데 초점을 둡니다. <b>모델이 잘 작동하려면 계산과 데이터가 실제로 얼마나 필요하고, 어떻게 딱 그만큼만 줄 수 있을까?</b> 이를 위해 추론과 학습 중 모델 내부를 들여다보고, 정확도와 함께 토큰·GPU 에너지 같은 실제 비용을 측정합니다. 관심 분야는 다음 세 방향입니다.</span></p>
+        <p>Hi! I'm an undergraduate student in Language &amp; AI at <b>Hankuk University of Foreign Studies (HUFS)</b> and an undergraduate intern at the <b>Interactive Machine Learning Lab</b> at <b>POSTECH</b>, advised by <b>Prof. Kwang-Sung Jun</b>.</p>
+        <p>My research focuses on making AI models efficient by understanding what they actually need: <b>how much computation and data does a model really need to perform well, and how can we give it just that?</b> I look inside models during inference and training, and I measure real costs such as tokens and GPU energy alongside accuracy. My research interests span three directions:</p>
         <ul class="focus">
-          <li><span class="ic-tile" aria-hidden="true"><svg class="ic"><use href="#ic-reasoning"/></svg></span><b><span class="en">Efficient Reasoning</span><span class="ko">효율적 추론</span></b><span class="desc"><span class="en">Models increasingly think before they answer, yet more test-time computation is not always better. I am interested in how much a model needs to think and how cheaply it can do so, with statistical guarantees on the quality of its answers.</span><span class="ko">모델은 점점 더 ‘생각한 뒤’ 답하지만, 테스트 시점의 계산이 많다고 늘 좋은 것은 아닙니다. 저는 모델이 얼마나 생각해야 하는지, 그리고 답의 품질을 통계적으로 보장하면서 그 계산을 얼마나 가볍게 할 수 있는지에 관심이 있습니다.</span></span></li>
-          <li><span class="ic-tile" aria-hidden="true"><svg class="ic"><use href="#ic-data"/></svg></span><b><span class="en">Data-Efficient Learning</span><span class="ko">데이터 효율적 학습</span></b><span class="desc"><span class="en">The value of data depends on the model and the stage of training. I am interested in data-centric learning: deciding which data a model should learn from, and how much, using its training dynamics.</span><span class="ko">데이터의 가치는 모델과 학습 단계에 따라 달라집니다. 저는 training dynamics를 바탕으로 모델이 어떤 데이터를 얼마나 배워야 하는지 정하는 data-centric 학습에 관심이 있습니다.</span></span></li>
-          <li><span class="ic-tile" aria-hidden="true"><svg class="ic"><use href="#ic-embodied"/></svg></span><b><span class="en">Reasoning for Embodied Agents</span><span class="ko">Embodied Agent를 위한 추론</span></b><span class="desc"><span class="en">I want to connect language reasoning to perception and action. I am interested in vision-language-action models and hierarchical agents that ground language in 3D scenes and objects, plan at the right level of abstraction, and act quickly and reliably in the real world.</span><span class="ko">언어로 하는 추론을 인식과 행동으로 잇고 싶습니다. 언어를 3D 장면과 물체에 grounding하고, 알맞은 추상화 수준에서 계획하며, 실제 세계에서 빠르고 믿을 수 있게 행동하는 vision-language-action 모델과 계층적 에이전트에 관심이 있습니다.</span></span></li>
+          <li><span class="ic-tile" aria-hidden="true"><svg class="ic"><use href="#ic-reasoning"/></svg></span><b>Efficient Reasoning</b><span class="desc">Models increasingly think before they answer, yet more test-time computation is not always better. I am interested in how much a model needs to think and how cheaply it can do so, with statistical guarantees on the quality of its answers.</span></li>
+          <li><span class="ic-tile" aria-hidden="true"><svg class="ic"><use href="#ic-data"/></svg></span><b>Data-Efficient Learning</b><span class="desc">The value of data depends on the model and the stage of training. I am interested in data-centric learning: deciding which data a model should learn from, and how much, using its training dynamics.</span></li>
+          <li><span class="ic-tile" aria-hidden="true"><svg class="ic"><use href="#ic-embodied"/></svg></span><b>Reasoning for Embodied Agents</b><span class="desc">I want to connect language reasoning to perception and action. I am interested in vision-language-action models and hierarchical agents that ground language in 3D scenes and objects, plan at the right level of abstraction, and act quickly and reliably in the real world.</span></li>
         </ul>
-        <p><span class="en">I'm interested in building AI that <b>uses only what it needs</b>: models that spend computation where a problem demands it, learn from just the data they need, and turn their reasoning into reliable action in the real world.</span><span class="ko">궁극적으로는 <b>필요한 만큼만 쓰는 AI</b>를 만들고 싶습니다. 문제에 필요한 곳에만 계산을 쓰고, 필요한 데이터만으로 배우며, 추론을 실제 세계의 믿을 수 있는 행동으로 옮기는 모델입니다.</span></p>
+        <p>I'm interested in building AI that <b>uses only what it needs</b>: models that spend computation where a problem demands it, learn from just the data they need, and turn their reasoning into reliable action in the real world.</p>
       </div>
       <div class="cta reveal">
-        <a class="btn primary" id="contact" href="mailto:hufs24lsh@hufs.ac.kr" aria-live="polite"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span class="en">Get in touch</span><span class="ko">연락하기</span></a>
+        <a class="btn primary" id="contact" href="mailto:hufs24lsh@hufs.ac.kr" aria-live="polite"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Get in touch</span></a>
         <a class="btn" href="assets/Seungho_Lee_CV.pdf" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>CV</a>
         <a class="btn" href="https://www.linkedin.com/in/seungholee05/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
       </div>
@@ -451,13 +442,13 @@ footer button:hover{color:var(--ink)}
 <!-- ============ NEWS ============ -->
 <section class="sec" id="news" aria-labelledby="news-h">
   <div class="wrap">
-    <h2 id="news-h" class="reveal"><span class="en">News</span><span class="ko">소식</span></h2>
+    <h2 id="news-h" class="reveal">News</h2>
     <ul class="news reveal">
-      <li><time datetime="2026-12"><span class="en">Dec 2026</span><span class="ko">2026.12</span></time><span><span class="en">Joined the <b>Interactive Machine Learning Lab</b> at POSTECH as an undergraduate research intern, advised by Prof. Kwang-Sung Jun.</span><span class="ko">포항공과대학교 <b>Interactive Machine Learning Lab</b>에 학부 연구 인턴으로 합류했습니다 (지도교수: 전광성 교수).</span></span></li>
-      <li><time datetime="2026-06"><span class="en">Jun 2026</span><span class="ko">2026.06</span></time><span><span class="en">Selected for the <b>National Scholarship for Science and Engineering</b> by the Ministry of Science and ICT (MSIT), a full-tuition scholarship awarded for academic merit.</span><span class="ko">학업 우수(academic merit)를 인정받아 과학기술정보통신부 <b>국가우수장학생(이공계)</b>으로 선발되었습니다 (전액 장학).</span></span></li>
-      <li><time datetime="2026-01"><span class="en">Jan 2026</span><span class="ko">2026.01</span></time><span><span class="en">Joined the <b>Language Intelligence Lab</b> at HUFS as an undergraduate research intern, advised by Prof. Jun-Hyung Park.</span><span class="ko">한국외대 <b>Language Intelligence Lab</b>에 학부 연구 인턴으로 합류했습니다 (지도교수: 박준형 교수).</span></span></li>
-      <li><time datetime="2025-11"><span class="en">Nov 2025</span><span class="ko">2025.11</span></time><span><span class="en">My error-aware prompting method for multilingual localization was adopted in <b>Klook</b>’s production translation pipeline (<a href="#projects/klook">industry collaboration</a>).</span><span class="ko">다국어 현지화를 위해 제가 설계한 error-aware 프롬프팅 방식이 <b>Klook</b> 실서비스 번역 파이프라인에 적용되었습니다 (<a href="#projects/klook">산학협력</a>).</span></span></li>
-      <li><time datetime="2025-09"><span class="en">Sep 2025</span><span class="ko">2025.09</span></time><span><span class="en">Received the <b>Encouragement Award</b> at SOWON HOPE Expo 2025 (Kwangwoon Univ.) for a <a href="#projects/vsr">lip-reading system with neural post-editing</a>.</span><span class="ko"><a href="#projects/vsr">립리딩 기반 음성 인식과 후처리 시스템</a>으로 2025 소원 H.O.P.E. 창의보조공학 경진대회(광운대학교)에서 <b>장려상</b>을 받았습니다.</span></span></li>
+      <li><time datetime="2026-12">Dec 2026</time><span>Joined the <b>Interactive Machine Learning Lab</b> at POSTECH as an undergraduate intern, advised by Prof. Kwang-Sung Jun.</span></li>
+      <li><time datetime="2026-06">Jun 2026</time><span>Selected for the <b>National Scholarship for Science and Engineering</b> by the Ministry of Science and ICT (MSIT), a full-tuition scholarship awarded for academic merit.</span></li>
+      <li><time datetime="2026-01">Jan 2026</time><span>Joined the <b>Language Intelligence Lab</b> at HUFS as an undergraduate intern, advised by Prof. Jun-Hyung Park.</span></li>
+      <li><time datetime="2025-11">Nov 2025</time><span>My error-aware prompting method for multilingual localization was adopted in <b>Klook</b>’s production translation pipeline (<a href="#projects/klook">industry collaboration</a>).</span></li>
+      <li><time datetime="2025-09">Sep 2025</time><span>Received the <b>Encouragement Award</b> at SOWON HOPE Expo 2025 (Kwangwoon Univ.) for a <a href="#projects/vsr">lip-reading system with neural post-editing</a>.</span></li>
     </ul>
   </div>
 </section>
@@ -465,14 +456,14 @@ footer button:hover{color:var(--ink)}
 <!-- ============ PROJECTS ============ -->
 <section class="sec" id="projects" aria-labelledby="projects-h">
   <div class="wrap">
-    <h2 id="projects-h" class="reveal"><span class="en">Projects</span><span class="ko">프로젝트</span></h2>
-    <p class="sec-lede reveal"><span class="en">Filter by research interest.</span><span class="ko">연구 관심 분야별로 볼 수 있습니다.</span></p>
+    <h2 id="projects-h" class="reveal">Projects</h2>
+    <p class="sec-lede reveal">Filter by research interest.</p>
     <div class="filters reveal" role="group" aria-label="Filter projects by research interest">
-      <button class="filter" type="button" data-f="all" aria-pressed="true"><span class="en">All</span><span class="ko">전체</span></button>
-      <button class="filter" type="button" data-f="reasoning" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-reasoning"/></svg><span class="en">Efficient Reasoning</span><span class="ko">효율적 추론</span></button>
-      <button class="filter" type="button" data-f="data" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-data"/></svg><span class="en">Data-Efficient Learning</span><span class="ko">데이터 효율적 학습</span></button>
-      <button class="filter" type="button" data-f="embodied" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-embodied"/></svg><span class="en">Embodied Agents</span><span class="ko">Embodied Agent</span></button>
-      <button class="filter" type="button" data-f="nlp" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-nlp"/></svg><span class="en">Applied NLP</span><span class="ko">응용 NLP</span></button>
+      <button class="filter" type="button" data-f="all" aria-pressed="true">All</button>
+      <button class="filter" type="button" data-f="reasoning" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-reasoning"/></svg>Efficient Reasoning</button>
+      <button class="filter" type="button" data-f="data" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-data"/></svg>Data-Efficient Learning</button>
+      <button class="filter" type="button" data-f="embodied" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-embodied"/></svg>Embodied Agents</button>
+      <button class="filter" type="button" data-f="nlp" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-nlp"/></svg>Applied NLP</button>
     </div>
     <div class="pgroup">
     <div class="plist">
@@ -480,38 +471,38 @@ footer button:hover{color:var(--ink)}
         <div class="pthumb"><img src="assets/drone-distill.png" alt="Loop: the MuJoCo scene, a PPO teacher's soft labels, the labels rewritten for instructions such as Stop now, and the Laya student reading the scene as text and choosing a maneuver" loading="lazy" decoding="async"></div>
         <div class="pbody">
           <h3>Distilling RL Policies into a Language Model for Instruction-Following Quadrotor Navigation</h3>
-          <p class="pmeta"><span class="date"><span class="en">Oct – Dec 2026</span><span class="ko">2026.10 – 2026.12</span></span> · <span class="en">Team project</span><span class="ko">팀 프로젝트</span></p>
-          <p class="pdesc"><span class="en">Distilled a 52 KB PPO policy into a 320M-parameter language model that flies as well as its teacher and follows instructions mid-flight: 94% of unseen prohibitions, vs. 42–45% for an MLP trained on the same data.</span><span class="ko">52 KB PPO 정책을 3억 2천만 파라미터 언어 모델로 증류해 teacher만큼 날게 하고, 비행 중 자연어 지시도 따르게 했습니다. 처음 듣는 금지 지시를 94% 따랐고, 같은 데이터로 학습한 MLP는 42–45%였습니다.</span></p>
-          <div class="ptags"><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-embodied"/></svg><span class="en">Embodied Agents</span><span class="ko">Embodied Agent</span></span><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-reasoning"/></svg><span class="en">Efficient Reasoning</span><span class="ko">효율적 추론</span></span></div>
+          <p class="pmeta"><span class="date">Oct – Dec 2026</span> · Team project</p>
+          <p class="pdesc">Distilled a 52 KB PPO policy into a 320M-parameter language model that flies as well as its teacher and follows instructions mid-flight: 94% of unseen prohibitions, vs. 42–45% for an MLP trained on the same data.</p>
+          <div class="ptags"><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-embodied"/></svg>Embodied Agents</span><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-reasoning"/></svg>Efficient Reasoning</span></div>
         </div>
       </article>
       <article class="pitem reveal" id="p-spatial-cot" data-tags="reasoning embodied">
         <div class="pthumb"><img src="assets/spatial-qa-overview.png" alt="A zero-shot router sends each 3D question to one of three routes: object identification by two-draft box agreement, relationship by computed distance and a two-way direction check, and planning or ambiguous questions to full reasoning, with generated tokens compared to full CoT" loading="lazy" decoding="async"></div>
         <div class="pbody">
           <h3>Efficient Long Chain-of-Thought Reasoning for 3D Spatial QA via Task-Adaptive Routing</h3>
-          <p class="pmeta"><span class="date"><span class="en">Sep – Dec 2026</span><span class="ko">2026.09 – 2026.12</span></span> · <span class="en">Team project</span><span class="ko">팀 프로젝트</span></p>
-          <p class="pdesc"><span class="en">Adapts a frozen Qwen3.5-9B’s reasoning to the question type, without training: 93% fewer tokens on spatial relations and 43% fewer on object identification, matching full chain-of-thought accuracy.</span><span class="ko">추가 학습 없이 Qwen3.5-9B의 추론을 질문 유형에 맞게 조절합니다. 전체 chain-of-thought와 비슷한 정확도를 유지하면서 토큰을 공간 관계 문제에서 93%, 물체 찾기 문제에서 43% 줄였습니다.</span></p>
-          <div class="ptags"><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-reasoning"/></svg><span class="en">Efficient Reasoning</span><span class="ko">효율적 추론</span></span><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-embodied"/></svg><span class="en">Embodied Agents</span><span class="ko">Embodied Agent</span></span></div>
-          <p class="plinks"><a class="btn" href="https://github.com/yangsuchan/PNLP-Team-2" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span class="en">Code</span><span class="ko">코드</span></a></p>
+          <p class="pmeta"><span class="date">Sep – Dec 2026</span> · Team project</p>
+          <p class="pdesc">Adapts a frozen Qwen3.5-9B’s reasoning to the question type, without training: 93% fewer tokens on spatial relations and 43% fewer on object identification, matching full chain-of-thought accuracy.</p>
+          <div class="ptags"><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-reasoning"/></svg>Efficient Reasoning</span><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-embodied"/></svg>Embodied Agents</span></div>
+          <p class="plinks"><a class="btn" href="https://github.com/yangsuchan/PNLP-Team-2" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Code</a></p>
         </div>
       </article>
       <article class="pitem reveal" id="p-data-selection" data-tags="data">
         <div class="pthumb"><img src="assets/data-selection-pipeline.png" alt="Pipeline: one calibration, label-free grouping, per-group noise scale, allocation" loading="lazy" decoding="async"></div>
         <div class="pbody">
           <h3>Recipe-Adaptive Data Selection for Efficient LLM Fine-Tuning</h3>
-          <p class="pmeta"><span class="date"><span class="en">Jul – Nov 2026</span><span class="ko">2026.07 – 2026.11</span></span> · <span class="en">Seungho Lee, Suchan Yang</span><span class="ko">Seungho Lee, Suchan Yang</span></p>
-          <p class="pdesc"><span class="en">Calibrates once and selects fine-tuning data per group from gradient noise, without domain labels: 53% less end-to-end GPU energy than InstructDiff at equal or better accuracy.</span><span class="ko">보정을 한 번만 하고 그룹별 gradient noise로 fine-tuning 데이터를 고르며, 도메인 라벨이 필요 없습니다. InstructDiff보다 전 과정 GPU 에너지를 53% 줄이면서 같거나 더 높은 성능을 냈습니다.</span></p>
-          <div class="ptags"><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-data"/></svg><span class="en">Data-Efficient Learning</span><span class="ko">데이터 효율적 학습</span></span></div>
-          <p class="plinks"><a class="btn" href="https://github.com/hufs24lsh/ShallowFrontier" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span class="en">Code</span><span class="ko">코드</span></a></p>
+          <p class="pmeta"><span class="date">Jul – Nov 2026</span> · Seungho Lee, Suchan Yang</p>
+          <p class="pdesc">Calibrates once and selects fine-tuning data per group from gradient noise, without domain labels: 53% less end-to-end GPU energy than InstructDiff at equal or better accuracy.</p>
+          <div class="ptags"><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-data"/></svg>Data-Efficient Learning</span></div>
+          <p class="plinks"><a class="btn" href="https://github.com/hufs24lsh/ShallowFrontier" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Code</a></p>
         </div>
       </article>
       <article class="pitem reveal" id="p-klook" data-tags="nlp">
         <div class="pthumb"><img src="assets/fig-klook-pipeline.svg" alt="From one shared prompt to error-aware prompts for each language" loading="lazy" decoding="async"></div>
         <div class="pbody">
           <h3>Enhancing Multilingual Localization Quality via Metric-Driven Prompt Refinement</h3>
-          <p class="pmeta"><span class="date"><span class="en">Sep – Nov 2025</span><span class="ko">2025.09 – 2025.11</span></span> · <span class="en">In collaboration with Klook</span><span class="ko">Klook 산학협력</span></p>
-          <p class="pdesc"><span class="en">Error-aware prompts for each language raised translation quality (BLEURT) from 0.687 to 0.813 and were adopted in Klook’s production pipeline.</span><span class="ko">언어별 오류를 반영한 프롬프트로 번역 품질(BLEURT)을 0.687에서 0.813으로 높였고, Klook의 실제 번역 파이프라인에 적용되었습니다.</span></p>
-          <div class="ptags"><span class="tagbox nlp"><svg class="ic" aria-hidden="true"><use href="#ic-nlp"/></svg><span class="en">Applied NLP</span><span class="ko">응용 NLP</span></span></div>
+          <p class="pmeta"><span class="date">Sep – Nov 2025</span> · In collaboration with Klook</p>
+          <p class="pdesc">Error-aware prompts for each language raised translation quality (BLEURT) from 0.687 to 0.813 and were adopted in Klook’s production pipeline.</p>
+          <div class="ptags"><span class="tagbox nlp"><svg class="ic" aria-hidden="true"><use href="#ic-nlp"/></svg>Applied NLP</span></div>
           
         </div>
       </article>
@@ -519,10 +510,10 @@ footer button:hover{color:var(--ink)}
         <div class="pthumb"><img src="assets/vsr-flowchart.png" alt="Lip-reading model followed by a T5 sentence correction module" loading="lazy" decoding="async"></div>
         <div class="pbody">
           <h3>Visual Speech Recognition with T5-Based Neural Post-Editing for Robust Text Recovery</h3>
-          <p class="pmeta"><span class="date"><span class="en">Jun – Sep 2025</span><span class="ko">2025.06 – 2025.09</span></span> · <span class="en">Team rAIse (5 members)</span><span class="ko">rAIse 팀 (5인)</span></p>
-          <p class="pdesc"><span class="en">A T5 post-editor rewrites whole sentences from lip-reading output, lowering the character error rate from 19.42% to 16.96%.</span><span class="ko">립리딩 출력 문장 전체를 다시 쓰는 T5 후처리 모델로 문자 오류율을 19.42%에서 16.96%로 낮췄습니다.</span></p>
-          <div class="ptags"><span class="tagbox nlp"><svg class="ic" aria-hidden="true"><use href="#ic-nlp"/></svg><span class="en">Applied NLP</span><span class="ko">응용 NLP</span></span></div>
-          <p class="plinks"><a class="btn" href="assets/VSR_poster.pdf" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg><span class="en">Poster</span><span class="ko">포스터</span></a></p>
+          <p class="pmeta"><span class="date">Jun – Sep 2025</span> · Team rAIse (5 members)</p>
+          <p class="pdesc">A T5 post-editor rewrites whole sentences from lip-reading output, lowering the character error rate from 19.42% to 16.96%.</p>
+          <div class="ptags"><span class="tagbox nlp"><svg class="ic" aria-hidden="true"><use href="#ic-nlp"/></svg>Applied NLP</span></div>
+          <p class="plinks"><a class="btn" href="assets/VSR_poster.pdf" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg>Poster</a></p>
         </div>
       </article>
     </div>
@@ -533,14 +524,14 @@ footer button:hover{color:var(--ink)}
 <!-- ============ EDUCATION ============ -->
 <section class="sec" id="education" aria-labelledby="education-h">
   <div class="wrap">
-    <h2 id="education-h" class="reveal"><span class="en">Education</span><span class="ko">학력</span></h2>
+    <h2 id="education-h" class="reveal">Education</h2>
     <div class="entries reveal">
       <div class="entry">
         <div class="e-main">
-          <div class="t"><span class="en">Hankuk University of Foreign Studies (HUFS), Seoul, Korea</span><span class="ko">한국외국어대학교 (서울캠퍼스)</span></div>
-          <div class="s"><span class="en">B.S. in Language &amp; AI (expected Feb 2028)</span><span class="ko">Language &amp; AI 융합학부 학사 (2028년 2월 졸업 예정)</span></div>
+          <div class="t">Hankuk University of Foreign Studies (HUFS), Seoul, Korea</div>
+          <div class="s">B.S. in Language &amp; AI (expected Feb 2028)</div>
         </div>
-        <div class="when"><span class="en">Mar 2024 – Present</span><span class="ko">2024.03 – 현재</span></div>
+        <div class="when">Mar 2024 – Present</div>
       </div>
     </div>
   </div>
@@ -549,26 +540,26 @@ footer button:hover{color:var(--ink)}
 <!-- ============ HONORS & AWARDS ============ -->
 <section class="sec" id="honors" aria-labelledby="honors-h">
   <div class="wrap">
-    <h2 id="honors-h" class="reveal"><span class="en">Honors &amp; Awards</span><span class="ko">수상 및 장학</span></h2>
+    <h2 id="honors-h" class="reveal">Honors &amp; Awards</h2>
     <div class="entries reveal">
       <div class="entry">
         <div class="e-main">
-          <div class="t"><span class="en">National Scholarship for Science and Engineering</span><span class="ko">국가우수장학금 (이공계)</span></div>
-          <div class="s"><span class="en">Ministry of Science and ICT (MSIT) · Full-tuition scholarship awarded for academic merit</span><span class="ko">과학기술정보통신부 · 학업 우수(academic merit)로 선발된 전액 장학금</span></div>
+          <div class="t">National Scholarship for Science and Engineering</div>
+          <div class="s">Ministry of Science and ICT (MSIT) · Full-tuition scholarship awarded for academic merit</div>
         </div>
         <div class="when">2026 – 2027</div>
       </div>
       <div class="entry">
         <div class="e-main">
-          <div class="t"><span class="en">HUFS Merit Scholarship (Honorary)</span><span class="ko">한국외국어대학교 성적명예</span></div>
-          <div class="s"><span class="en">HUFS Talent Scholarship (Spring 2026) · Dean’s Scholarship (Fall 2026) · Conferred as honors since tuition was fully covered by the National Scholarship</span><span class="ko">외대인재 (2026-1학기) · 학장 (2026-2학기) · 국가우수장학금으로 등록금 전액이 지원되어 성적장학금 대신 명예로 수여</span></div>
+          <div class="t">HUFS Merit Scholarship (Honorary)</div>
+          <div class="s">HUFS Talent Scholarship (Spring 2026) · Dean’s Scholarship (Fall 2026) · Conferred as honors since tuition was fully covered by the National Scholarship</div>
         </div>
         <div class="when">2026</div>
       </div>
       <div class="entry">
         <div class="e-main">
-          <div class="t"><span class="en">Encouragement Award, SOWON HOPE Expo 2025</span><span class="ko">장려상, 2025 소원 H.O.P.E. 창의보조공학 경진대회</span></div>
-          <div class="s"><span class="en">Kwangwoon Univ. · for a visual speech recognition system with neural post-editing</span><span class="ko">광운대학교 인공지능융합대학 · 립리딩 기반 음성 인식과 후처리 모델</span></div>
+          <div class="t">Encouragement Award, SOWON HOPE Expo 2025</div>
+          <div class="s">Kwangwoon Univ. · for a visual speech recognition system with neural post-editing</div>
         </div>
         <div class="when">2025</div>
       </div>
@@ -579,26 +570,26 @@ footer button:hover{color:var(--ink)}
 <!-- ============ RESEARCH EXPERIENCE ============ -->
 <section class="sec" id="experience" aria-labelledby="experience-h">
   <div class="wrap">
-    <h2 id="experience-h" class="reveal"><span class="en">Research Experience</span><span class="ko">연구 경험</span></h2>
+    <h2 id="experience-h" class="reveal">Research Experience</h2>
     <div class="entries reveal">
       <div class="entry">
         <div class="e-main">
-          <div class="t"><span class="en">Undergraduate Research Intern</span><span class="ko">학부 연구 인턴</span></div>
-          <div class="s"><span class="en">POSTECH · Interactive Machine Learning Lab · Advisor: Prof. Kwang-Sung Jun</span><span class="ko">포항공과대학교 · Interactive Machine Learning Lab · 지도교수: 전광성 교수</span></div>
+          <div class="t">Undergraduate Intern</div>
+          <div class="s">POSTECH · Interactive Machine Learning Lab · Advisor: Prof. Kwang-Sung Jun</div>
         </div>
         <div class="e-side">
-          <div class="when"><span class="en">Dec 2026 – Present</span><span class="ko">2026.12 – 현재</span></div>
+          <div class="when">Dec 2026 – Present</div>
           <img class="logo logo-word keep-color" src="assets/postech-wordmark.png" alt="POSTECH" width="324" height="29" decoding="async">
         </div>
       </div>
       <div class="entry">
         <div class="e-main">
-          <div class="t"><span class="en">Undergraduate Research Intern</span><span class="ko">학부 연구 인턴</span></div>
-          <div class="s"><span class="en">HUFS · Language Intelligence Lab · Advisor: Prof. Jun-Hyung Park</span><span class="ko">한국외국어대학교 · Language Intelligence Lab · 지도교수: 박준형 교수</span></div>
-          <p class="e-desc"><span class="en">Investigated LLM reasoning and training efficiency through controlled experiments and ablation studies.</span><span class="ko">통제 실험과 ablation으로 LLM의 추론 및 학습 효율을 연구했습니다.</span></p>
+          <div class="t">Undergraduate Intern</div>
+          <div class="s">HUFS · Language Intelligence Lab · Advisor: Prof. Jun-Hyung Park</div>
+          <p class="e-desc">Investigated LLM reasoning and training efficiency through controlled experiments and ablation studies.</p>
         </div>
         <div class="e-side">
-          <div class="when"><span class="en">Jan – Dec 2026</span><span class="ko">2026.01 – 2026.12</span></div>
+          <div class="when">Jan – Dec 2026</div>
           <img class="logo" src="assets/hufs-emblem.png" alt="Hankuk University of Foreign Studies emblem" width="192" height="192" decoding="async">
         </div>
       </div>
@@ -609,13 +600,13 @@ footer button:hover{color:var(--ink)}
 <!-- ============ ACTIVITIES ============ -->
 <section class="sec" id="activities" aria-labelledby="activities-h">
   <div class="wrap">
-    <h2 id="activities-h" class="reveal"><span class="en">Activities</span><span class="ko">활동</span></h2>
+    <h2 id="activities-h" class="reveal">Activities</h2>
     <div class="entries reveal">
       <div class="entry fold">
         <button class="fold-btn" type="button" aria-expanded="false" aria-controls="council-more">
           <span class="e-main">
-            <span class="t"><span class="en">Student Council</span><span class="ko">학생회 활동</span></span>
-            <span class="s"><span class="en">Deputy Director, Welfare &amp; Communication Bureau · 1st Student Council of the College of AI Convergence, HUFS</span><span class="ko">제1대 AI융합대학 학생회 복지소통국 차장 · 한국외국어대학교</span></span>
+            <span class="t">Student Council</span>
+            <span class="s">Deputy Director, Welfare &amp; Communication Bureau · 1st Student Council of the College of AI Convergence, HUFS</span>
           </span>
           <span class="when">2024 – 2026</span>
           <svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
@@ -623,10 +614,10 @@ footer button:hover{color:var(--ink)}
         <div class="fold-body" id="council-more">
           <div class="fold-inner">
             <ul class="tl">
-              <li><span class="tl-when"><span class="en">Spring 2024</span><span class="ko">2024-1학기</span></span><span><span class="en">Member, provisional student council, Division of Language &amp; AI</span><span class="ko">Language&amp;AI 융합학부 임시학생회 단원</span></span></li>
-              <li><span class="tl-when"><span class="en">Winter 2024</span><span class="ko">2024 겨울학기</span></span><span><span class="en">Campaign staff, ‘rAIse’ campaign for the college’s first student council election</span><span class="ko">제1대 AI융합대학 학생회장단 선거운동본부 ‘rAIse’ 본부원</span></span></li>
-              <li><span class="tl-when"><span class="en">Feb 2025</span><span class="ko">2025.02</span></span><span><span class="en">Organizer, freshman orientation</span><span class="ko">새내기 새로배움터 주체</span></span></li>
-              <li><span class="tl-when"><span class="en">Spring 2025 – Spring 2026</span><span class="ko">2025-1 – 2026-1학기</span></span><span><span class="en">Deputy Director, Welfare &amp; Communication Bureau, 1st Student Council (‘rAIse’)</span><span class="ko">제1대 AI융합대학 학생회 ‘rAIse’ 복지소통국 차장</span></span></li>
+              <li><span class="tl-when">Spring 2024</span><span>Member, provisional student council, Division of Language &amp; AI</span></li>
+              <li><span class="tl-when">Winter 2024</span><span>Campaign staff, ‘rAIse’ campaign for the college’s first student council election</span></li>
+              <li><span class="tl-when">Feb 2025</span><span>Organizer, freshman orientation</span></li>
+              <li><span class="tl-when">Spring 2025 – Spring 2026</span><span>Deputy Director, Welfare &amp; Communication Bureau, 1st Student Council (‘rAIse’)</span></li>
             </ul>
           </div>
         </div>
@@ -640,8 +631,8 @@ footer button:hover{color:var(--ink)}
 
 <div class="wrap">
   <footer>
-    <span>© 2026 Seungho Lee · <a href="mailto:hufs24lsh@hufs.ac.kr">hufs24lsh@hufs.ac.kr</a> · <span class="en">Updated Dec 2026</span><span class="ko">2026년 12월 업데이트</span></span>
-    <button type="button" id="to-top"><span class="en">Back to top ↑</span><span class="ko">맨 위로 ↑</span></button>
+    <span>© 2026 Seungho Lee · <a href="mailto:hufs24lsh@hufs.ac.kr">hufs24lsh@hufs.ac.kr</a> · Updated Dec 2026</span>
+    <button type="button" id="to-top">Back to top ↑</button>
   </footer>
 </div>
 
@@ -654,27 +645,9 @@ footer button:hover{color:var(--ink)}
   const $ = (q, r = d) => r.querySelector(q);
   const $$ = (q, r = d) => Array.from(r.querySelectorAll(q));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let lang = root.classList.contains('ko') ? 'ko' : 'en';
-  const t = (en, ko) => (lang === 'ko' ? ko : en);
   const store = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode: preference just isn't remembered */ } };
-  const redraws = [];
 
-  /* ---------- language & theme ---------- */
-  const langBtn = $('#lang');
-  const syncLangBtn = () => {
-    langBtn.textContent = lang === 'ko' ? 'EN' : '한국어';
-    langBtn.lang = lang === 'ko' ? 'en' : 'ko';
-    langBtn.setAttribute('aria-label', lang === 'ko' ? 'View in English' : '한국어로 보기');
-  };
-  langBtn.addEventListener('click', () => {
-    lang = lang === 'ko' ? 'en' : 'ko';
-    root.classList.toggle('ko', lang === 'ko');
-    root.lang = lang;
-    store('lang', lang);
-    syncLangBtn();
-    redraws.forEach(f => f());
-  });
-  syncLangBtn();
+  /* ---------- theme ---------- */
 
   $('#theme').addEventListener('click', () => {
     const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
@@ -734,11 +707,11 @@ footer button:hover{color:var(--ink)}
   contact.addEventListener('click', () => {
     if (!navigator.clipboard) return;
     navigator.clipboard.writeText(contact.getAttribute('href').slice(7)).then(() => {
-      const [en, ko] = $$('.en, .ko', contact);
-      en.textContent = 'Email copied'; ko.textContent = '이메일 복사됨';
+      const label = $('span', contact);
+      label.textContent = 'Email copied';
       contact.classList.remove('copied'); void contact.offsetWidth; contact.classList.add('copied'); // reflow restarts the pop on a repeat click
       clearTimeout(contactTimer);
-      contactTimer = setTimeout(() => { en.textContent = 'Get in touch'; ko.textContent = '연락하기'; contact.classList.remove('copied'); }, 2000);
+      contactTimer = setTimeout(() => { label.textContent = 'Get in touch'; contact.classList.remove('copied'); }, 2000);
     }, () => {});
   });
 
