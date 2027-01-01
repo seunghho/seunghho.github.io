@@ -120,14 +120,8 @@ svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .bio{grid-area:bio;font-size:clamp(16px,1.5vw,17.5px);color:var(--ink-2);line-height:1.7;max-width:44em}
 .bio p{margin:0 0 14px}
 .bio b{color:var(--ink);font-weight:600}
-.focus{list-style:none;padding:0;margin:4px 0 16px;display:grid;gap:10px}
-.focus li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;row-gap:4px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-size:15.5px;line-height:1.6}
-.focus li b{color:var(--ink);font-size:16px;font-weight:600;letter-spacing:-.01em}
-.focus li .desc{grid-column:2}
-@media(max-width:520px){.focus li .desc{grid-column:1/-1}}
-.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ic-tile{width:44px;height:44px;display:grid;place-items:center;color:var(--accent)}
-.ic-tile .ic{width:30px;height:30px;stroke-width:1.8}
+.focus{margin:0 0 14px;padding-left:1.2em}
+.focus li{margin:4px 0}
 .cta{grid-area:cta;display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;font-size:15px;font-weight:500;border:1px solid var(--line-2);color:var(--ink);background:var(--surface);transition:transform .15s,background-color .15s;cursor:pointer}
 .btn:hover{text-decoration:none;transform:translateY(-1px);background:var(--surface-2)}
@@ -141,7 +135,6 @@ section[id]{scroll-margin-top:72px}
 .sec{padding-top:80px}
 .sec h2{font-size:clamp(24px,2.6vw,30px);letter-spacing:-.03em;line-height:1.2;margin:0 0 20px;font-weight:650;display:flex;align-items:center;gap:14px}
 .sec h2::after{content:"";flex:1;height:1px;background:var(--line)}
-.sec-lede{font-size:15.5px;color:var(--ink-2);margin:-8px 0 18px}
 .news{list-style:none;padding:0;margin:0}
 .news li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px;color:var(--ink-2);line-height:1.6}
 .news li:first-child{padding-top:4px}
@@ -180,20 +173,9 @@ section[id]{scroll-margin-top:72px}
 @media(max-width:600px){.fold-btn{flex-wrap:wrap}.entry .tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
 
 /* project cards on the home page */
-.filters{display:flex;flex-wrap:wrap;gap:8px}
-.filter{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);font-size:14px;font-weight:500;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
-.filter .ic{width:16px;height:16px;color:var(--accent)}
-.filter:hover{color:var(--ink);border-color:color-mix(in srgb,var(--s1) 45%,transparent)}
-.filter[aria-pressed="true"]{background:var(--btn-bg);color:var(--btn-ink);border-color:transparent}
-.filter[aria-pressed="true"] .ic{color:currentColor}
 .pgroup{margin-top:26px}
 .group-label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
-.tagbox{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;line-height:1.2;padding:4px 9px 4px 7px;border-radius:8px;border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);background:color-mix(in srgb,var(--accent) 7%,var(--surface));color:var(--ink)}
-.tagbox .ic{width:14px;height:14px;color:var(--accent)}
-.tagbox.nlp{border-color:var(--line-2);background:var(--surface-2)}
-.tagbox.nlp .ic{color:var(--ink-2)}
-a.tagbox:hover{text-decoration:none;border-color:var(--s1)}
 .pgrid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:760px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1000px){.pgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -370,25 +352,9 @@ footer button:hover{color:var(--ink)}
   .js .reveal{opacity:1;transform:none;transition:none}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
-.plist{display:flex;flex-direction:column;gap:12px}
-.pitem{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;align-items:start;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
-.pthumb{aspect-ratio:16/10;border-radius:10px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.pthumb img{width:100%;height:100%;object-fit:contain}
-.pitem h3{font-size:17px;letter-spacing:-.015em;line-height:1.35;margin:2px 0 6px}
-.pmeta{font-size:13px;color:var(--muted);margin:0 0 8px}
-.pdesc{font-size:14.5px;line-height:1.6;color:var(--ink-2);margin:0 0 10px}
-.ptags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.plinks{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
-@media (max-width:640px){.pitem{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="ic-reasoning" viewBox="0 0 24 24"><path d="M10 2h4"/><path d="m12 14 3-3"/><circle cx="12" cy="14" r="8"/></symbol>
-  <symbol id="ic-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8.5" ry="3"/><path d="M3.5 5v14c0 1.66 3.8 3 8.5 3s8.5-1.34 8.5-3V5"/><path d="M3.5 12c0 1.66 3.8 3 8.5 3s8.5-1.34 8.5-3"/></symbol>
-  <symbol id="ic-embodied" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></symbol>
-  <symbol id="ic-nlp" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
-</svg>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
@@ -422,13 +388,12 @@ footer button:hover{color:var(--ink)}
       </div>
       <div class="bio reveal">
         <p>Hi! I'm an undergraduate student in Language &amp; AI at <b>Hankuk University of Foreign Studies (HUFS)</b> and an undergraduate intern at the <b>Interactive Machine Learning Lab</b> at <b>POSTECH</b>, advised by <b>Prof. Kwang-Sung Jun</b>.</p>
-        <p>My research focuses on making AI models efficient by understanding what they actually need: <b>how much computation and data does a model really need to perform well, and how can we give it just that?</b> I look inside models during inference and training, and I measure real costs such as tokens and GPU energy alongside accuracy. My research interests span three directions:</p>
+        <p>I work on making AI models efficient: how much computation and data does a model really need, and how can we give it just that? My current interests are:</p>
         <ul class="focus">
-          <li><span class="ic-tile" aria-hidden="true"><svg class="ic"><use href="#ic-reasoning"/></svg></span><b>Efficient Reasoning</b><span class="desc">Models increasingly think before they answer, yet more test-time computation is not always better. I am interested in how much a model needs to think and how cheaply it can do so, with statistical guarantees on the quality of its answers.</span></li>
-          <li><span class="ic-tile" aria-hidden="true"><svg class="ic"><use href="#ic-data"/></svg></span><b>Data-Efficient Learning</b><span class="desc">The value of data depends on the model and the stage of training. I am interested in data-centric learning: deciding which data a model should learn from, and how much, using its training dynamics.</span></li>
-          <li><span class="ic-tile" aria-hidden="true"><svg class="ic"><use href="#ic-embodied"/></svg></span><b>Reasoning for Embodied Agents</b><span class="desc">I want to connect language reasoning to perception and action. I am interested in vision-language-action models and hierarchical agents that ground language in 3D scenes and objects, plan at the right level of abstraction, and act quickly and reliably in the real world.</span></li>
+          <li><b>Efficient reasoning</b>: deciding how much a model needs to think at test time</li>
+          <li><b>Data-efficient learning</b>: choosing which data a model learns from, based on its training dynamics</li>
+          <li><b>Reasoning for embodied agents</b>: connecting language reasoning to perception and action in 3D scenes</li>
         </ul>
-        <p>I'm interested in building AI that <b>uses only what it needs</b>: models that spend computation where a problem demands it, learn from just the data they need, and turn their reasoning into reliable action in the real world.</p>
       </div>
       <div class="cta reveal">
         <a class="btn primary" id="contact" href="mailto:hufs24lsh@hufs.ac.kr" aria-live="polite"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Get in touch</span></a>
@@ -457,66 +422,50 @@ footer button:hover{color:var(--ink)}
 <section class="sec" id="projects" aria-labelledby="projects-h">
   <div class="wrap">
     <h2 id="projects-h" class="reveal">Projects</h2>
-    <p class="sec-lede reveal">Filter by research interest.</p>
-    <div class="filters reveal" role="group" aria-label="Filter projects by research interest">
-      <button class="filter" type="button" data-f="all" aria-pressed="true">All</button>
-      <button class="filter" type="button" data-f="reasoning" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-reasoning"/></svg>Efficient Reasoning</button>
-      <button class="filter" type="button" data-f="data" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-data"/></svg>Data-Efficient Learning</button>
-      <button class="filter" type="button" data-f="embodied" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-embodied"/></svg>Embodied Agents</button>
-      <button class="filter" type="button" data-f="nlp" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-nlp"/></svg>Applied NLP</button>
+    <div class="entries reveal">
+      <div class="entry" id="p-quadrotor">
+        <div class="e-main">
+          <div class="t">Distilling RL Policies into a Language Model for Instruction-Following Quadrotor Navigation</div>
+          <div class="s">Distilled a 52 KB PPO policy into a 320M-parameter language model that flies as well as its teacher and follows instructions mid-flight: 94% of unseen prohibitions, vs. 42–45% for an MLP trained on the same data.</div>
+        </div>
+        <div class="when">Oct – Dec 2026</div>
+      </div>
+      <div class="entry" id="p-spatial-cot">
+        <div class="e-main">
+          <div class="t">Efficient Long Chain-of-Thought Reasoning for 3D Spatial QA via Task-Adaptive Routing</div>
+          <div class="s">Adapts a frozen Qwen3.5-9B’s reasoning to the question type, without training: 93% fewer tokens on spatial relations and 43% fewer on object identification, matching full chain-of-thought accuracy.</div>
+        </div>
+        <div class="when">Sep – Dec 2026</div>
+      </div>
+      <div class="entry" id="p-data-selection">
+        <div class="e-main">
+          <div class="t">Recipe-Adaptive Data Selection for Efficient LLM Fine-Tuning</div>
+          <div class="s">Calibrates once and selects fine-tuning data per group from gradient noise, without domain labels: 53% less end-to-end GPU energy than InstructDiff at equal or better accuracy.</div>
+        </div>
+        <div class="when">Jul – Nov 2026</div>
+      </div>
     </div>
     <div class="pgroup">
-    <div class="plist">
-      <article class="pitem reveal" id="p-quadrotor" data-tags="embodied reasoning">
-        <div class="pthumb"><img src="assets/drone-distill.png" alt="Loop: the MuJoCo scene, a PPO teacher's soft labels, the labels rewritten for instructions such as Stop now, and the Laya student reading the scene as text and choosing a maneuver" loading="lazy" decoding="async"></div>
-        <div class="pbody">
-          <h3>Distilling RL Policies into a Language Model for Instruction-Following Quadrotor Navigation</h3>
-          <p class="pmeta"><span class="date">Oct – Dec 2026</span> · Team project</p>
-          <p class="pdesc">Distilled a 52 KB PPO policy into a 320M-parameter language model that flies as well as its teacher and follows instructions mid-flight: 94% of unseen prohibitions, vs. 42–45% for an MLP trained on the same data.</p>
-          <div class="ptags"><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-embodied"/></svg>Embodied Agents</span><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-reasoning"/></svg>Efficient Reasoning</span></div>
+      <p class="group-label reveal">Other projects</p>
+      <div class="entries reveal">
+        <div class="entry" id="p-klook">
+          <div class="e-main">
+            <div class="t">Enhancing Multilingual Localization Quality via Metric-Driven Prompt Refinement</div>
+            <div class="s">In collaboration with Klook · Error-aware prompts for each language raised BLEURT from 0.687 to 0.813 and were adopted in Klook’s production pipeline.</div>
+          </div>
+          <div class="e-side">
+            <div class="when">Sep – Nov 2025</div>
+            <img class="logo logo-word keep-color" src="assets/klook-logo.png" alt="Klook" width="360" height="101" decoding="async">
+          </div>
         </div>
-      </article>
-      <article class="pitem reveal" id="p-spatial-cot" data-tags="reasoning embodied">
-        <div class="pthumb"><img src="assets/spatial-qa-overview.png" alt="A zero-shot router sends each 3D question to one of three routes: object identification by two-draft box agreement, relationship by computed distance and a two-way direction check, and planning or ambiguous questions to full reasoning, with generated tokens compared to full CoT" loading="lazy" decoding="async"></div>
-        <div class="pbody">
-          <h3>Efficient Long Chain-of-Thought Reasoning for 3D Spatial QA via Task-Adaptive Routing</h3>
-          <p class="pmeta"><span class="date">Sep – Dec 2026</span> · Team project</p>
-          <p class="pdesc">Adapts a frozen Qwen3.5-9B’s reasoning to the question type, without training: 93% fewer tokens on spatial relations and 43% fewer on object identification, matching full chain-of-thought accuracy.</p>
-          <div class="ptags"><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-reasoning"/></svg>Efficient Reasoning</span><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-embodied"/></svg>Embodied Agents</span></div>
-          <p class="plinks"><a class="btn" href="https://github.com/yangsuchan/PNLP-Team-2" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Code</a></p>
+        <div class="entry" id="p-vsr">
+          <div class="e-main">
+            <div class="t">Visual Speech Recognition with T5-Based Neural Post-Editing for Robust Text Recovery</div>
+            <div class="s">A T5 post-editor lowered the lip-reading character error rate from 19.42% to 16.96%.</div>
+          </div>
+          <div class="when">Jun – Sep 2025</div>
         </div>
-      </article>
-      <article class="pitem reveal" id="p-data-selection" data-tags="data">
-        <div class="pthumb"><img src="assets/data-selection-pipeline.png" alt="Pipeline: one calibration, label-free grouping, per-group noise scale, allocation" loading="lazy" decoding="async"></div>
-        <div class="pbody">
-          <h3>Recipe-Adaptive Data Selection for Efficient LLM Fine-Tuning</h3>
-          <p class="pmeta"><span class="date">Jul – Nov 2026</span> · Seungho Lee, Suchan Yang</p>
-          <p class="pdesc">Calibrates once and selects fine-tuning data per group from gradient noise, without domain labels: 53% less end-to-end GPU energy than InstructDiff at equal or better accuracy.</p>
-          <div class="ptags"><span class="tagbox"><svg class="ic" aria-hidden="true"><use href="#ic-data"/></svg>Data-Efficient Learning</span></div>
-          <p class="plinks"><a class="btn" href="https://github.com/hufs24lsh/ShallowFrontier" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Code</a></p>
-        </div>
-      </article>
-      <article class="pitem reveal" id="p-klook" data-tags="nlp">
-        <div class="pthumb"><img src="assets/fig-klook-pipeline.svg" alt="From one shared prompt to error-aware prompts for each language" loading="lazy" decoding="async"></div>
-        <div class="pbody">
-          <h3>Enhancing Multilingual Localization Quality via Metric-Driven Prompt Refinement</h3>
-          <p class="pmeta"><span class="date">Sep – Nov 2025</span> · In collaboration with Klook</p>
-          <p class="pdesc">Error-aware prompts for each language raised translation quality (BLEURT) from 0.687 to 0.813 and were adopted in Klook’s production pipeline.</p>
-          <div class="ptags"><span class="tagbox nlp"><svg class="ic" aria-hidden="true"><use href="#ic-nlp"/></svg>Applied NLP</span></div>
-          
-        </div>
-      </article>
-      <article class="pitem reveal" id="p-vsr" data-tags="nlp">
-        <div class="pthumb"><img src="assets/vsr-flowchart.png" alt="Lip-reading model followed by a T5 sentence correction module" loading="lazy" decoding="async"></div>
-        <div class="pbody">
-          <h3>Visual Speech Recognition with T5-Based Neural Post-Editing for Robust Text Recovery</h3>
-          <p class="pmeta"><span class="date">Jun – Sep 2025</span> · Team rAIse (5 members)</p>
-          <p class="pdesc">A T5 post-editor rewrites whole sentences from lip-reading output, lowering the character error rate from 19.42% to 16.96%.</p>
-          <div class="ptags"><span class="tagbox nlp"><svg class="ic" aria-hidden="true"><use href="#ic-nlp"/></svg>Applied NLP</span></div>
-          <p class="plinks"><a class="btn" href="assets/VSR_poster.pdf" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg>Poster</a></p>
-        </div>
-      </article>
-    </div>
+      </div>
     </div>
   </div>
 </section>
@@ -720,24 +669,12 @@ footer button:hover{color:var(--ink)}
     b.setAttribute('aria-expanded', String(b.closest('.fold').classList.toggle('open')));
   }));
 
-  /* ---------- project list: filter by research interest ---------- */
-  const filters = $$('.filter'), cards = $$('.pitem'), groups = $$('.pgroup');
-  function setFilter(f) {
-    if (!filters.some(b => b.dataset.f === f)) f = 'all';
-    filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
-    cards.forEach(c => { c.hidden = f !== 'all' && !c.dataset.tags.split(' ').includes(f); });
-    groups.forEach(g => { g.hidden = !g.querySelector('.pitem:not([hidden])'); });
-  }
-  filters.forEach(b => b.addEventListener('click', () => setFilter(b.dataset.f)));
-
-  /* ---------- router: #projects/<id> scrolls to that project, #tag/<key> filters the list ---------- */
+  /* ---------- router: #projects/<id> scrolls to that project ---------- */
   const jump = fn => { root.style.scrollBehavior = 'auto'; fn(); root.style.scrollBehavior = ''; };
   function route() {
     const m = location.hash.match(/^#projects\/([\w-]+)$/);
     const item = m && d.getElementById('p-' + m[1]);
-    if (item) { setFilter('all'); jump(() => item.scrollIntoView({ block: 'center' })); return; }
-    const tag = location.hash.match(/^#tag\/(\w+)$/);
-    if (tag) { setFilter(tag[1]); jump(() => $('#projects').scrollIntoView()); }
+    if (item) jump(() => item.scrollIntoView({ block: 'center' }));
   }
   addEventListener('hashchange', route);
   route();
